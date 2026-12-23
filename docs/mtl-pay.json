@@ -1,0 +1,210 @@
+{
+  "cityKey": "mtl",
+  "geo": "Административный регион Монреаль (06)",
+  "period": "2025 год",
+  "currency": "CAD",
+  "basis": "gross",
+  "weekly": {
+    "mean": 1262.84,
+    "median": 1101.1
+  },
+  "hourly": {
+    "mean": 35.72,
+    "median": 30.0
+  },
+  "source": "Institut de la statistique du Québec · Statistique Canada, Enquête sur la population active",
+  "title": "Rémunération hebdomadaire et horaire des employés¹ selon le genre², régions administratives³ et ensemble du Québec",
+  "url": "https://statistique.quebec.ca/fr/document/remuneration-hebdomadaire-et-horaire-des-employes-regions-administratives/tableau/remuneration-hebdomadaire-horaire-employes-regions-administratives-ensemble-du-quebec",
+  "locator": "Таблица 2305, Montréal (06) → Total (Genre) → 2025. Salaire hebdomadaire moyen / médian и Salaire horaire moyen / médian.",
+  "csvUrl": "https://statistique.quebec.ca/pls/ken/ken411_data_explt_v2.p_retrn_data?p_id_tabl=2305&p_champs=tertr%2Can_2025%2Can_2024%2Ctri_genre%2Ctri_sal&p_tri=ord_tertr%20asc",
+  "csvFields": {
+    "tertr": "Montréal (06)",
+    "column": "an_2025",
+    "tri_genre": 1,
+    "tri_sal": {
+      "1": "hourly.mean",
+      "2": "hourly.median",
+      "3": "weekly.mean",
+      "4": "weekly.median"
+    }
+  },
+  "csvLabels": [
+    "https://statistique.quebec.ca/pls/ken/ken411_data_explt_v2.p_retrn_pivot?p_id_tabl=2305&p_champs=tri_sal%2Csalaire&p_tri=tri_sal%20asc",
+    "https://statistique.quebec.ca/pls/ken/ken411_data_explt_v2.p_retrn_pivot?p_id_tabl=2305&p_champs=tri_genre%2Cgenre&p_tri=tri_genre%20asc"
+  ],
+  "scope": "Обычная зарплата на основной работе до налогов и удержаний, включая чаевые, комиссии и премии. Наёмные работники с полной и неполной занятостью. Самозанятые исключены. Данные опроса жителей региона, включающего Монреаль и соседние муниципалитеты на острове.",
+  "notesUrl": "https://www150.statcan.gc.ca/n1/pub/75-005-m/75-005-m2024002-eng.htm",
+  "monthlyRule": "Недельная зарплата × 52 / 12 даёт среднемесячный эквивалент. Для медианы это пересчёт недельной медианы. Часовая ставка измерена отдельно. Фиксированной рабочей недели в расчёте нет.",
+  "publishedAt": "2026-01-16",
+  "checkedAt": "2026-12-24",
+  "previous": {
+    "period": "2024 год",
+    "weekly": {
+      "mean": 1255.42,
+      "median": 1071.2
+    },
+    "hourly": {
+      "mean": 35.03,
+      "median": 29.0
+    }
+  },
+  "vacancies": {
+    "period": "2025 год",
+    "geo": "Административный регион Монреаль (06)",
+    "meanHourly": 31.25,
+    "count": 33800,
+    "rate": 2.6,
+    "unemployedPerVacancy": 2.9,
+    "unemploymentRate": 8.1,
+    "source": "Institut de la statistique du Québec · Panorama des régions du Québec, édition 2026, chapitre 2",
+    "url": "https://statistique.quebec.ca/en/fichier/panorama-des-regions-du-quebec-2026-travail.pdf#page=25",
+    "locator": "Montréal, 2025. Рис. 2.2.4 — безработных на вакансию. Табл. 2.2.1 — вакансии, тыс. Табл. 2.2.2 — доля вакансий, %. Табл. 2.2.3 — среднее предложение, CAD/ч. Табл. 2.1.5 — безработица, %.",
+    "scope": "Среднее количество вакантных мест за год. Ставка в вакансиях отражает предложения работодателей. Безработица и число безработных на вакансию учитывают людей 15–64 лет. В hh.индексе считаются резюме, поэтому сравнивать индексы напрямую нельзя.",
+    "checkedAt": "2026-12-24"
+  },
+  "occupationsUrl": "https://www.jobbank.gc.ca/wagereport/location/geo25154",
+  "occupationsSource": "Government of Canada · Job Bank, Wages in the Montréal Region (Québec)",
+  "occupationsUpdatedAt": "2026-11-18",
+  "occupationsLocator": "Montréal Region (Québec), код NOC → Median ($/hour). В Note указаны статистический метод и период.",
+  "occupationsScope": "Медианные часовые ставки по профессиям за 2024–2025 годы. NOC классифицирует профессии. Работники одной профессии могут трудиться в разных отраслях. В таблице нет данных о недельной нагрузке по профессиям.",
+  "occupations": [
+    {
+      "noc": "11100",
+      "name": "Аудиторы и бухгалтеры",
+      "originalName": "Financial auditors and accountants",
+      "medianHourly": 38.46,
+      "period": "2024–2025",
+      "source": "Labour Force Survey - Statistics Canada"
+    },
+    {
+      "noc": "11101",
+      "name": "Финансовые и инвестиционные аналитики",
+      "originalName": "Financial and investment analysts",
+      "medianHourly": 44.15,
+      "period": "2024–2025",
+      "source": "Small Area Estimation"
+    },
+    {
+      "noc": "21211",
+      "name": "Специалисты по науке о данных",
+      "originalName": "Data scientists",
+      "medianHourly": 45.0,
+      "period": "2024–2025",
+      "source": "Labour Force Survey - Statistics Canada"
+    },
+    {
+      "noc": "21223",
+      "name": "Аналитики и администраторы баз данных",
+      "originalName": "Database analysts and data administrators",
+      "medianHourly": 43.68,
+      "period": "2024–2025",
+      "source": "Small Area Estimation"
+    },
+    {
+      "noc": "21232",
+      "name": "Разработчики ПО и программисты",
+      "originalName": "Software developers and programmers",
+      "medianHourly": 47.69,
+      "period": "2024–2025",
+      "source": "Labour Force Survey - Statistics Canada"
+    },
+    {
+      "noc": "21300",
+      "name": "Инженеры-строители",
+      "originalName": "Civil engineers",
+      "medianHourly": 50.1,
+      "period": "2024–2025",
+      "source": "Labour Force Survey - Statistics Canada"
+    },
+    {
+      "noc": "21301",
+      "name": "Инженеры-механики",
+      "originalName": "Mechanical engineers",
+      "medianHourly": 44.84,
+      "period": "2024–2025",
+      "source": "Small Area Estimation"
+    },
+    {
+      "noc": "22100",
+      "name": "Химики-технологи и техники-химики",
+      "originalName": "Chemical technologists and technicians",
+      "medianHourly": 28.0,
+      "period": "2024–2025",
+      "source": "Labour Force Survey - Statistics Canada"
+    },
+    {
+      "noc": "22221",
+      "name": "Специалисты технической поддержки",
+      "originalName": "User support technicians",
+      "medianHourly": 32.0,
+      "period": "2024–2025",
+      "source": "Labour Force Survey - Statistics Canada"
+    },
+    {
+      "noc": "31301",
+      "name": "Медсёстры и медбратья, включая психиатрический профиль",
+      "originalName": "Registered nurses and registered psychiatric nurses",
+      "medianHourly": 41.0,
+      "period": "2024–2025",
+      "source": "Labour Force Survey - Statistics Canada"
+    },
+    {
+      "noc": "41220",
+      "name": "Учителя средней школы",
+      "originalName": "Secondary school teachers",
+      "medianHourly": 44.23,
+      "period": "2024–2025",
+      "source": "Labour Force Survey - Statistics Canada"
+    },
+    {
+      "noc": "62020",
+      "name": "Руководители смен в общепите",
+      "originalName": "Food service supervisors",
+      "medianHourly": 18.6,
+      "period": "2024–2025",
+      "source": "Labour Force Survey - Statistics Canada"
+    },
+    {
+      "noc": "63200",
+      "name": "Повара",
+      "originalName": "Cooks",
+      "medianHourly": 20.0,
+      "period": "2024–2025",
+      "source": "Labour Force Survey - Statistics Canada"
+    },
+    {
+      "noc": "63202",
+      "name": "Пекари",
+      "originalName": "Bakers",
+      "medianHourly": 20.7,
+      "period": "2024–2025",
+      "source": "Small Area Estimation"
+    },
+    {
+      "noc": "64100",
+      "name": "Продавцы и визуальные мерчандайзеры",
+      "originalName": "Retail salespersons and visual merchandisers",
+      "medianHourly": 17.5,
+      "period": "2024–2025",
+      "source": "Labour Force Survey - Statistics Canada"
+    },
+    {
+      "noc": "75201",
+      "name": "Водители службы доставки и разносчики",
+      "originalName": "Delivery service drivers and door-to-door distributors",
+      "medianHourly": 20.0,
+      "period": "2024–2025",
+      "source": "Labour Force Survey - Statistics Canada"
+    },
+    {
+      "noc": "94140",
+      "name": "Операторы производственных линий в пищевой промышленности и производстве напитков",
+      "originalName": "Process control and machine operators, food and beverage processing",
+      "medianHourly": 23.61,
+      "period": "2024–2025",
+      "source": "Small Area Estimation"
+    }
+  ],
+  "sectors": [],
+  "sectorsNote": "Городские значения зарплаты по отраслям в выбранных источниках отсутствуют. Не подставлять сюда данные провинции или ставки по профессиям."
+}

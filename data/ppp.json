@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "year": 2025,
+  "indicator": "PA.NUS.PRVT.PP",
+  "source": "Всемирный банк · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP",
+  "license": "CC BY 4.0",
+  "checkedAt": "2026-12-24",
+  "lastUpdated": "2026-12-16",
+  "scope": "Национальный ППС конечного потребления домашних хозяйств и обслуживающих их некоммерческих организаций.",
+  "unit": "Единиц национальной валюты за международный доллар",
+  "factors": {
+    "RUB": 30.7531677427565,
+    "CAD": 1.260483
+  },
+  "urls": {
+    "RUB": "https://api.worldbank.org/v2/country/RUS/indicator/PA.NUS.PRVT.PP?date=2025&format=json",
+    "CAD": "https://api.worldbank.org/v2/country/CAN/indicator/PA.NUS.PRVT.PP?date=2025&format=json"
+  },
+  "method": "Сумму в CAD делим на ППС Канады и умножаем на ППС России за тот же год. Результат округляем только при показе. Для российских сумм коэффициент равен единице.",
+  "limitation": "Оценка по средним ценам двух стран за 2025 год. ППС не учитывает различия цен между городами, личные расходы и налоги. Он не определяет обменный курс и не приводит суммы разных лет к ценам одного года.",
+  "observations": [
+    {
+      "country": "RUS",
+      "currency": "RUB",
+      "period": "2025",
+      "rawValue": "30.7531677427565",
+      "locator": "JSON [1][0].value",
+      "sha256": "c91a08123671161c9ca5e86691e3e160eb1d098a1b18f714953721cb7dc4df9c"
+    },
+    {
+      "country": "CAN",
+      "currency": "CAD",
+      "period": "2025",
+      "rawValue": "1.260483",
+      "locator": "JSON [1][0].value",
+      "sha256": "160d2bdc0016fc49b18abd1d7c0ff4984ea60439a44fa5ce21bad14923acb418"
+    }
+  ],
+  "csv": {
+    "url": "https://api.worldbank.org/v2/en/indicator/PA.NUS.PRVT.PP?downloadformat=csv",
+    "file": "API_PA.NUS.PRVT.PP_DS2_en_csv_v2_11367.csv",
+    "sha256": "4ad115eccb104fe82145834fb0a996fd4fb04e23994cc997a34ff3a164456671",
+    "locator": "WDI, строки RUS и CAN, столбец 2025."
+  }
+}

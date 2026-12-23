@@ -1,12 +1,13 @@
 "use client";
 import {useId,useState} from 'react';
 import type {CityKey} from '@/lib/pulse-data';
+import context from '@/data/mtl-context.json';
 import dataset from '@/data/demography-age-sex.json';
 
 type AgeBin={age:string;total:number;male:number;female:number;locator:string};
-type AgeTable={cityKey:CityKey;geo:string;geoLevel:'settlement'|'municipal'|'federal_subject';period:string;source:string;url:string;published:string|null;dateChecked:string;total:number;male:number;female:number;bins:AgeBin[];scope:string};
+type AgeTable={cityKey:CityKey;geo:string;geoLevel:'city'|'settlement'|'municipal'|'federal_subject';period:string;source:string;url:string;published:string|null;dateChecked:string;total:number;male:number;female:number;bins:AgeBin[];scope:string};
 type DisplayUnit='people'|'percent';
-const tables=dataset.tables as AgeTable[];
+const tables= [...dataset.tables,context.pyramid] as AgeTable[];
 const count=new Intl.NumberFormat('ru-RU');
 const percent=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
 const day=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'});
@@ -44,7 +45,7 @@ export function AgeSexPyramid({city}:{city:CityKey}){
         </div>)}
         <div className="demography-axis"><div><span>{scaleLabel(maximum)}</span><span>{scaleLabel(maximum/2)}</span><span>{scaleLabel(0)}</span></div><span/><div><span>{scaleLabel(0)}</span><span>{scaleLabel(maximum/2)}</span><span>{scaleLabel(maximum)}</span></div></div>
       </div>
-      <figcaption>Одна шкала для мужчин и женщин. 70+ — все жители от 70 лет, без верхней границы. Доли рассчитаны от населения этого набора на 1 января 2024 года и округлены до двух знаков; структура не пересчитывается к численности 2025 года.</figcaption>
+      <figcaption>Одна шкала для мужчин и женщин. 70+ — все жители от 70 лет, без верхней границы. Доли рассчитаны от населения выбранной территории {table.period.toLowerCase()} и округлены до двух знаков.</figcaption>
     </figure>
     <div className="demography-source"><a href={table.url} target="_blank" rel="noreferrer">Источник: {table.source}</a><span>Проверено {humanDate(table.dateChecked)}</span></div>
     <details className="demography-details"><summary>Таблица и пояснения к источнику</summary><p>{table.scope}</p><p>География: {table.geo}. Период: {table.period}. {table.published?`Опубликовано ${humanDate(table.published)}.`:'Дата публикации в наборе не установлена.'}</p><p>В каждой строке доля мужчин и доля женщин рассчитаны от всех {count.format(table.total)} жителей выбранной территории на ту же дату.</p><div className="demography-table-wrap"><table><caption>Точные численности по полу и возрасту · {table.period}</caption><thead><tr><th scope="col">Возраст</th><th scope="col">Мужчины</th><th scope="col">Женщины</th><th scope="col">Всего</th><th scope="col">Мужчины, %</th><th scope="col">Женщины, %</th><th scope="col">Место в первоисточнике</th></tr></thead><tbody>{bins.map(bin=><tr key={bin.age}><th scope="row">{bin.age.replace('-','–')}</th><td>{count.format(bin.male)}</td><td>{count.format(bin.female)}</td><td>{count.format(bin.total)}</td><td>{percent.format(bin.male/table.total*100)}</td><td>{percent.format(bin.female/table.total*100)}</td><td>{bin.locator}</td></tr>)}</tbody><tfoot><tr><th scope="row">Всего</th><td>{count.format(table.male)}</td><td>{count.format(table.female)}</td><td>{count.format(table.total)}</td><td>{percent.format(table.male/table.total*100)}</td><td>{percent.format(table.female/table.total*100)}</td><td>Сумма всех непересекающихся возрастных групп</td></tr></tfoot></table></div></details>

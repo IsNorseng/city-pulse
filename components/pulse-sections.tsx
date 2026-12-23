@@ -1,14 +1,12 @@
 import {ArrowRight} from 'lucide-react';
 import {money} from '@/lib/pulse-data';
 import {observation} from '@/lib/real-data';
-import {cityPhoto} from '@/lib/city-portraits';
 import {ObservationCard,RecordMeta} from './pulse-records';
-import {IncomeControls, RoomPicker, signedMoney, useScenario, type Scenario} from './budget-controls';
+import {IncomeControls, HousingPicker, signedMoney, useScenario, type Scenario} from './budget-controls';
 
 export function HousingSection({scenario,onBudget}:{scenario:Scenario;onBudget:()=>void}) {
   const {city, draft, update} = scenario;
   const {offer, market, result} = useScenario(scenario);
-  const photo = cityPhoto(city,'housingPhotos');
   const sqm = observation(city,'sqm'), sale = observation(city,'sale1');
   const apply = () => {
     update({custom:{...draft.custom,rent:undefined}});
@@ -19,12 +17,15 @@ export function HousingSection({scenario,onBudget}:{scenario:Scenario;onBudget:(
       <section className="panel">
         <div className="section-heading">
           <h2>Аренда</h2>
-          <RoomPicker value={draft.rooms} onChange={rooms=>update({rooms})}/>
+          <HousingPicker scenario={scenario}/>
         </div>
         {offer ? <>
           <p className="hero-number">{money(offer.value)}<span>{offer.unit}</span></p>
           <p className="section-copy">{offer.scope}</p>
-          <RecordMeta data={offer}/>
+          {'native' in offer ? <p className="fine">
+            {money(offer.native)} CAD · {offer.geo} · {offer.period} · <a href={offer.url} target="_blank" rel="noreferrer">{offer.source}</a>
+            {' · '}<a href="methodology.html#ppp" target="_blank" rel="noreferrer">Пересчёт по ППС</a>
+          </p> : <RecordMeta data={offer}/>}
           <IncomeControls scenario={scenario}/>
           <div aria-live="polite">
             {market && <>
@@ -36,9 +37,7 @@ export function HousingSection({scenario,onBudget}:{scenario:Scenario;onBudget:(
           <button className="editorial-action" onClick={apply}>Взять эту аренду в бюджет <ArrowRight size={17}/></button>
         </> : <p>Для выбранной квартиры пока нет проверенных данных.</p>}
       </section>
-      {photo && <figure><img src={photo.src} alt={photo.alt}/><figcaption>
-        <a href="media-credits.html" target="_blank" rel="noreferrer">{photo.author} · {photo.capturedAt.slice(0,4)}</a>
-      </figcaption></figure>}
+      <div className="sketch housing" aria-hidden="true"/>
     </div>
     {(sqm || sale) && <details className="fold">
       <summary><span>Покупка квартиры</span><span>Вторичный рынок</span><span>+</span></summary>

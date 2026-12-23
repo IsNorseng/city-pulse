@@ -6,13 +6,24 @@ import {Tabs,TabsContent} from '@/components/ui/tabs';
 import {TooltipProvider} from '@/components/ui/tooltip';
 import {cities,cityKeys,forCities,isCity,type CityKey} from '@/lib/pulse-data';
 import {amountKeys,calculateBudget,emptyDraft,maxAmount,validAmount,type BudgetDraft} from '@/lib/budget';
+import {MontrealWork} from '@/components/montreal-work';
 import {WorkSection} from '@/components/pulse-extended';
 import {HousingSection} from '@/components/pulse-sections';
 import {Budget} from '@/components/budget';
 import {CityPublicationShell,CityPortraitOverview,type View} from '@/components/city-publication';
 
 export default function Home() {
-  const [city,setCity] = useState<CityKey>(cityKeys[0]);
+  const [city,setCity] = useState<CityKey>(()=>{
+    const key = new URLSearchParams(location.search).get('city');
+    return isCity(key) ? key : cityKeys[0];
+  });
+  useEffect(()=>{
+    if (!/^https?:$/.test(location.protocol)) return;
+    const url = new URL(location.href);
+    if (city === cityKeys[0]) url.searchParams.delete('city');
+    else url.searchParams.set('city',city);
+    if (url.href !== location.href) history.replaceState(history.state,'',url);
+  },[city]);
   const [view,setView] = useState<View>('overview');
   const [drafts,setDrafts] = useState(()=>forCities(emptyDraft));
   const update = (patch: Partial<BudgetDraft>) => setDrafts(prev=>({...prev,[city]:{...prev[city],...patch}}));
@@ -34,7 +45,7 @@ export default function Home() {
     const life=new AbortController();
     const tool={
       name:'configure_city_budget', title:'Рассчитать личный бюджет',
-      description:'Рассчитать личный месячный бюджет из введённых сумм. Ничего не сохраняет вне страницы.',
+      description:'Рассчитать месячный бюджет в рублях. Для Монреаля суммы в рублях по ППС, доход только на руки (net). Ничего не сохраняет вне страницы.',
       inputSchema:{type:'object',properties:{
         city:{type:'string',enum:cityKeys},basis:{type:'string',enum:['gross','net']},
         ...Object.fromEntries(amountKeys.map(key=>[key,{type:'number',maximum:maxAmount,...(key==='income'?{exclusiveMinimum:0}:{minimum:0})}])),
@@ -46,6 +57,7 @@ export default function Home() {
           !amountKeys.every(key=>validAmount(values[key],key==='income')) ||
           Object.keys(values).some(key=>!['city','basis',...amountKeys].includes(key))) throw new Error('Некорректный сценарий');
         const key = values.city;
+        if(cities[key].country !== 'RU' && values.basis === 'gross') throw new Error('Для Монреаля укажите доход на руки в рублях по ППС');
         const draft:BudgetDraft={...emptyDraft(),custom:Object.fromEntries(amountKeys.map(k=>[k,values[k] as number])),basis:values.basis};
         const {net,costs,left}=calculateBudget(draft);
         flushSync(()=>{setCity(key);setDrafts(prev=>({...prev,[key]:draft}));setView('budget');});
@@ -63,7 +75,7 @@ export default function Home() {
   return <TooltipProvider><Tabs value={view} onValueChange={v=>go(v as View,false)} className="app-shell">
     <CityPublicationShell city={city} view={view} onCityChange={key=>{setCity(key);window.scrollTo(0,0);}} onNavigate={go}>
       <TabsContent value="overview"><CityPortraitOverview scenario={scenario} onNavigate={go}/></TabsContent>
-      <TabsContent value="work">{heading('Работа и зарплаты')}<WorkSection city={city} onUseSalary={useSalary}/></TabsContent>
+      <TabsContent value="work">{heading('Работа и зарплаты')}{city === 'mtl' ? <MontrealWork/> : <WorkSection city={city} onUseSalary={useSalary}/>}</TabsContent>
       <TabsContent value="housing">{heading('Стоимость жилья')}<HousingSection scenario={scenario} onBudget={()=>go('budget')}/></TabsContent>
       <TabsContent value="budget">{heading('Мой бюджет')}<Budget scenario={scenario}/></TabsContent>
     </CityPublicationShell>

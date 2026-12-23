@@ -65,6 +65,9 @@ const verificationDates = {
   portraitChapterMedia:media.chapterPhotosCheckedAt,
   portraitHousingMedia:media.housingPhotosCheckedAt,
   hhAreas:readData('hh-areas').checkedAt,
+  ppp:readData('ppp').checkedAt,
+  montrealContext:readData('mtl-context').checkedAt,
+  montrealPay:readData('mtl-pay').checkedAt,
 };
 if (referenceFiles.includes('real-wages.json')) {
   verificationDates.realWages=readData('real-wages').map(row=>row.checkedAt).sort().at(-1);

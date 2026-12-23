@@ -21,6 +21,14 @@
       "sha256": "3b2b880737be3bda5f03554297b758516876157c88f9e3b3bae8fa1fc96a2c2c"
     },
     {
+      "path": "assets/illustrations/atlas.webp",
+      "sha256": "340ac6987230f84fc2f02496a8cb70e930d366156dfdcc17b239c3e5fec717e8"
+    },
+    {
+      "path": "assets/illustrations/sketches.webp",
+      "sha256": "e8aee1c6a13ecfef092d250677cf5a044aa50d1211ea93c78e7541401d7a8876"
+    },
+    {
       "path": "assets/photos/krd-housing-2019.jpg",
       "sha256": "eaf329048f06c63717fcfe5d07219fd8d70e7bb56f2e47adeaf856998133105d"
     },
@@ -58,7 +66,7 @@
     },
     {
       "path": "data/cities.json",
-      "sha256": "d5ea0ee746e1321131e6a9d7e4710aec0312d62062a3be0133bf40c0491fd192"
+      "sha256": "9181bc1086948f7053b5b07df5bf7ac65a819db3e1b22e9c83fcbbf8c396607d"
     },
     {
       "path": "data/demography-age-sex.json",
@@ -97,6 +105,10 @@
       "sha256": "947514a649bd2abaaa027cfcf619f16a3281cc053dff250f49f571e7ce233e52"
     },
     {
+      "path": "data/evidence/mtl-extract.json",
+      "sha256": "18a554deebf12606925013f2a377b68c259b860317c2deae3f4e644f54ab60e9"
+    },
+    {
       "path": "data/evidence/ndfl-rules.json",
       "sha256": "6048a51e5e2e2166f02f3e801e7be8078a534146598a8a50462ae14b348acc2a"
     },
@@ -113,8 +125,20 @@
       "sha256": "5a909815618d21bea9a700e8fefefa1e9cd4deaaf1cd69f6c967a43f2bb65aed"
     },
     {
+      "path": "data/mtl-context.json",
+      "sha256": "8fbed8b02e533572e52c3e039131f15bdc31bb338cc220fa978af71a00b8afcb"
+    },
+    {
+      "path": "data/mtl-pay.json",
+      "sha256": "580bc9037fe321cbd2acd8a03bec324e8e5c3e7cfbff19624478ed1fc133e953"
+    },
+    {
       "path": "data/portrait-media.json",
       "sha256": "cc234b182bf4a1350ee187587e630e6b120f41f5529864ef8d4f1df4177b1a7e"
+    },
+    {
+      "path": "data/ppp.json",
+      "sha256": "74a9c9ba48b3792d3b5ef0197014df64d446ece4e616cb87da43ba9cfa7f86c1"
     },
     {
       "path": "data/real-wages.json",
@@ -149,24 +173,40 @@
       "sha256": "025b77fd67f4a1f678ac169fb127b5f2ffc522350498dd316767a800ac4820ec"
     },
     {
-      "path": "docs/assets/index-D320BclZ.css",
-      "sha256": "e55d34ac83cbc78bf8d21306074d33d1ba31325ddbad90cc73e90a5abb991ae3"
+      "path": "docs/assets/988042c1422d67a2.jpg",
+      "sha256": "988042c1422d67a28b37aaf8180042513926bf59d897d65b8299189816a31efb"
     },
     {
-      "path": "docs/assets/index-yIDElzPK.js",
-      "sha256": "c777bd7e2341cd5b4fcb4b80d9e88bebd06d54d896bd8a82abcb7c6fe350efe0"
-    },
-    {
-      "path": "docs/assets/krd-housing-2019-DsdKQ1_J.jpg",
-      "sha256": "eaf329048f06c63717fcfe5d07219fd8d70e7bb56f2e47adeaf856998133105d"
-    },
-    {
-      "path": "docs/assets/krd-krasnaya-2016-Cys4LPlC.jpg",
+      "path": "docs/assets/9bc3d286d02fc5e2.jpg",
       "sha256": "9bc3d286d02fc5e232100deea32a31d0d95498be2a3bab99276589661d78de73"
     },
     {
-      "path": "docs/assets/krd-park-E50lgri6.jpg",
+      "path": "docs/assets/a20d0184e1a51d81.jpg",
+      "sha256": "a20d0184e1a51d814a18c2fd9ca36df45650df92bcb5b1694fac89dbf13dee58"
+    },
+    {
+      "path": "docs/assets/atlas-5qp8CYSZ.webp",
+      "sha256": "340ac6987230f84fc2f02496a8cb70e930d366156dfdcc17b239c3e5fec717e8"
+    },
+    {
+      "path": "docs/assets/df7032fb47628d49.jpg",
       "sha256": "df7032fb47628d49700de6b3d7eb4f8bf0e37c3a57effe6d798f284af49e3ee7"
+    },
+    {
+      "path": "docs/assets/eaf329048f06c637.jpg",
+      "sha256": "eaf329048f06c63717fcfe5d07219fd8d70e7bb56f2e47adeaf856998133105d"
+    },
+    {
+      "path": "docs/assets/f03f180c94b2c7ee.jpg",
+      "sha256": "f03f180c94b2c7ee5c0e1a02d6d91bf022bb0b4143fae1648660f6e7e0cae573"
+    },
+    {
+      "path": "docs/assets/index-DVzQXxy0.css",
+      "sha256": "fc201cb5d6de60339c670a2a6ff81b30a5ba288f1fe8da9ab4633961e546fae4"
+    },
+    {
+      "path": "docs/assets/index-DyUU96cb.js",
+      "sha256": "e55c80ea28483be1b94eca83122e1e6766b5b8783b95f12bfe8cc6240dcbc765"
     },
     {
       "path": "docs/assets/manrope-Manrope_wght_-DIRNzeTG.ttf",
@@ -181,24 +221,16 @@
       "sha256": "1b13387cb23dc39bf70e31677c21f6db5cad3377b96f286b6ee444496e5bfea7"
     },
     {
-      "path": "docs/assets/spb-cafe-singer-2014-DwxIF8uW.jpg",
-      "sha256": "f03f180c94b2c7ee5c0e1a02d6d91bf022bb0b4143fae1648660f6e7e0cae573"
+      "path": "docs/assets/sketches-9KJz90YZ.webp",
+      "sha256": "e8aee1c6a13ecfef092d250677cf5a044aa50d1211ea93c78e7541401d7a8876"
     },
     {
-      "path": "docs/assets/spb-facade-2025-B2R7my0V.jpg",
-      "sha256": "988042c1422d67a28b37aaf8180042513926bf59d897d65b8299189816a31efb"
-    },
-    {
-      "path": "docs/assets/spb-neva-CNJwyZqZ.jpg",
-      "sha256": "a20d0184e1a51d814a18c2fd9ca36df45650df92bcb5b1694fac89dbf13dee58"
-    },
-    {
-      "path": "docs/assets/vendor-C0A6jggA.js",
-      "sha256": "39ac9d58ea9b0a1ad27c980183db293f7c10b5ac2ea59fdaf1a1702fc18a56b2"
+      "path": "docs/assets/vendor-ckgXetA6.js",
+      "sha256": "9a6d61bd2e61adc0787d16e910a326c45533caf7dae51321f07ec356625c252b"
     },
     {
       "path": "docs/data-audit.md",
-      "sha256": "265116da3b33a75fadad888693bb7e8c3d3dc3b4a966a5d03801029200d5e44e"
+      "sha256": "2657cb20b2ccf917d194b975423653c8add0d9b2c6177185b68c135c7f3976d5"
     },
     {
       "path": "docs/excluded-sources.json",
@@ -222,15 +254,31 @@
     },
     {
       "path": "docs/index.html",
-      "sha256": "6d54bbfc730a42964a190e954b43580b459dd3f7ea4baabf731b8c0369b7e764"
+      "sha256": "4ad778f8c3de0ec46e62b5d1bd55d7ba5b0b270638e34cf87b3f3f8a69b5c2e7"
     },
     {
       "path": "docs/media-credits.html",
-      "sha256": "dfe8a33ba9d4ad4ae2e33843e6515b685ce3274ee32b4ac385c8770998f0ba31"
+      "sha256": "a539d2f557312d549e80a648298a8fa166802663d860b0b458063a0f676d57f2"
     },
     {
       "path": "docs/methodology.html",
-      "sha256": "d0cb8e9dc242c0762e9564c1f9e54fdfb0180e17b5fa3e916efa9aa669baffcd"
+      "sha256": "dd28e9abc1ad6b98d59338cb20be815f88c1787048af61e5c1fb680c2c9cc446"
+    },
+    {
+      "path": "docs/mtl-context.json",
+      "sha256": "8fbed8b02e533572e52c3e039131f15bdc31bb338cc220fa978af71a00b8afcb"
+    },
+    {
+      "path": "docs/mtl-pay.json",
+      "sha256": "580bc9037fe321cbd2acd8a03bec324e8e5c3e7cfbff19624478ed1fc133e953"
+    },
+    {
+      "path": "docs/overview.html",
+      "sha256": "afc6696fcb61e1330dc039334f3ea639d6fb7f80d71ad44f9fb83ce85b2b1d53"
+    },
+    {
+      "path": "docs/ppp.json",
+      "sha256": "74a9c9ba48b3792d3b5ef0197014df64d446ece4e616cb87da43ba9cfa7f86c1"
     },
     {
       "path": "docs/real-wages.json",
@@ -257,6 +305,9 @@
     "portraitChapterMedia": "2026-10-30",
     "portraitHousingMedia": "2026-11-01",
     "hhAreas": "2026-12-24",
+    "ppp": "2026-12-24",
+    "montrealContext": "2026-12-24",
+    "montrealPay": "2026-12-24",
     "realWages": "2026-12-24"
   },
   "contentRepresentation": "Exact release bytes. Dates refer to the data release, not to a local rebuild."

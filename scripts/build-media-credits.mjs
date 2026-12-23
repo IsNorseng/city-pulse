@@ -81,7 +81,7 @@ const html = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Фотографии и шрифты — Житие</title>
+  <title>Иллюстрации и шрифты — Житие</title>
   <style>
     ${fontFaces}
     *{box-sizing:border-box}
@@ -125,9 +125,9 @@ const html = `<!doctype html>
 <body><main>
   <a href="index.html">← Вернуться к «Житию»</a>
   <p class="eyebrow" style="margin-top:28px">Облик проекта</p>
-  <h1>Фотографии и шрифты</h1>
-  <p class="intro">Авторы, первоисточники и условия использования материалов в «Житии». Фотографии и шрифты входят в выпуск. В автономной версии эту страницу и полные тексты лицензий шрифтов можно читать без интернета.</p>
-  <div class="note"><strong>Архивные фотографии.</strong> Год съёмки указан у каждого снимка. Фотографии иллюстрируют город и не подтверждают текущие условия работы, расходы или состояние улиц. Материалы обложек получены ${esc(humanDate(media.retrievedAt))}, фотографии городской жизни — ${esc(humanDate(media.chapterPhotosCheckedAt??media.retrievedAt))}, материалы главы о жилье — ${esc(humanDate(media.housingPhotosCheckedAt??media.retrievedAt))}.</div>
+  <h1>Иллюстрации и шрифты</h1>
+  <p class="intro">Авторы, первоисточники и условия использования материалов в «Житии». Иллюстрации и шрифты входят в выпуск. В автономной версии эту страницу и полные тексты лицензий шрифтов можно читать без интернета.</p>
+  <div class="note"><strong>Фотографии из предыдущего выпуска.</strong> Год съёмки указан у каждого снимка. Фотографии иллюстрируют город и не подтверждают текущие условия работы, расходы или состояние улиц. Материалы обложек получены ${esc(humanDate(media.retrievedAt))}, фотографии городской жизни — ${esc(humanDate(media.chapterPhotosCheckedAt??media.retrievedAt))}, материалы главы о жилье — ${esc(humanDate(media.housingPhotosCheckedAt??media.retrievedAt))}.</div>
   <nav aria-label="Разделы страницы"><a href="#photos">Фотографии</a><a href="#fonts">Шрифты и лицензии</a></nav>
   <section id="photos"><h2>Города в кадре</h2><div class="photo-grid">${photoCards}</div></section>
   <section id="fonts"><h2>Типографика</h2><p class="intro">Prata используется в заголовках, Manrope — в тексте и числах. Вместе со шрифтами сохранены исходные уведомления об авторских правах и полные тексты SIL Open Font License 1.1.</p>${fontCards}</section>

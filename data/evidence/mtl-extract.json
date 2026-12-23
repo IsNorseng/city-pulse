@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-24",
+  "wdi": {
+    "responses": {
+      "CAN": [
+        {"page": 1, "pages": 1, "per_page": 50, "total": 1, "sourceid": "2", "lastupdated": "2026-12-16"},
+        [
+          {
+            "indicator": {"id": "PA.NUS.PRVT.PP", "value": "PPP conversion factor, households and NPISHs Final consumption expenditure (LCU per international $)"},
+            "country": {"id": "CA", "value": "Canada"},
+            "countryiso3code": "CAN",
+            "date": "2025",
+            "value": 1.260483,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 2
+          }
+        ]
+      ],
+      "RUS": [
+        {"page": 1, "pages": 1, "per_page": 50, "total": 1, "sourceid": "2", "lastupdated": "2026-12-16"},
+        [
+          {
+            "indicator": {"id": "PA.NUS.PRVT.PP", "value": "PPP conversion factor, households and NPISHs Final consumption expenditure (LCU per international $)"},
+            "country": {"id": "RU", "value": "Russian Federation"},
+            "countryiso3code": "RUS",
+            "date": "2025",
+            "value": 30.7531677427565,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 2
+          }
+        ]
+      ]
+    },
+    "csv": {
+      "file": "API_PA.NUS.PRVT.PP_DS2_en_csv_v2_11367.csv",
+      "sha256": "4ad115eccb104fe82145834fb0a996fd4fb04e23994cc997a34ff3a164456671",
+      "lastUpdated": "2026-12-16",
+      "year": 2025,
+      "values": {"CAN": "1.260483", "RUS": "30.7531677427565"}
+    }
+  },
+  "earnings": {
+    "url": "https://statistique.quebec.ca/pls/ken/ken411_data_explt_v2.p_retrn_data?p_id_tabl=2305&p_champs=tertr%2Can_2025%2Can_2024%2Ctri_genre%2Ctri_sal&p_tri=ord_tertr%20asc",
+    "published": "2026-01-16",
+    "sha256": "a0ad748fba1850dedad5e2be201afc0ca44c486cbdcaf71ac6dbb4f365020d8b",
+    "title": "Rémunération hebdomadaire et horaire des employés¹ selon le genre², régions administratives³ et ensemble du Québec",
+    "labelUrls": ["https://statistique.quebec.ca/pls/ken/ken411_data_explt_v2.p_retrn_pivot?p_id_tabl=2305&p_champs=tri_sal%2Csalaire&p_tri=tri_sal%20asc", "https://statistique.quebec.ca/pls/ken/ken411_data_explt_v2.p_retrn_pivot?p_id_tabl=2305&p_champs=tri_genre%2Cgenre&p_tri=tri_genre%20asc"],
+    "tri_genre": {
+      "1": "Total (Genre)"
+    },
+    "tri_sal": {"1": "Salaire horaire moyen", "2": "Salaire horaire médian", "3": "Salaire hebdomadaire moyen", "4": "Salaire hebdomadaire médian"},
+    "rows": [
+      {"tertr": "Montréal (06)", "an_2025": "35,72", "an_2024": "35,03", "tri_genre": "1", "tri_sal": "1"},
+      {"tertr": "Montréal (06)", "an_2025": "30,00", "an_2024": "29,00", "tri_genre": "1", "tri_sal": "2"},
+      {"tertr": "Montréal (06)", "an_2025": "1 262,84", "an_2024": "1 255,42", "tri_genre": "1", "tri_sal": "3"},
+      {"tertr": "Montréal (06)", "an_2025": "1 101,10", "an_2024": "1 071,20", "tri_genre": "1", "tri_sal": "4"}
+    ]
+  },
+  "panorama": {
+    "url": "https://statistique.quebec.ca/en/fichier/panorama-des-regions-du-quebec-2026-travail.pdf#page=25",
+    "sha256": "3a81b9570ad097f9b22c1e8c12b6af0a99fcaa4cdbc5ed9bc677ce0bcd602d35",
+    "region": "Montréal",
+    "year": 2025,
+    "rows": {
+      "unemploymentPct15to64": {"page": 17, "table": "2.1.5", "value": "8,1"},
+      "unemployed15to64PerVacancy": {"page": 22, "table": "2.2.4", "value": "2,9"},
+      "vacanciesThousands": {"page": 23, "table": "2.2.1", "value": "33,8"},
+      "vacancyPct": {"page": 24, "table": "2.2.2", "value": "2,6"},
+      "meanHourlyOfferedCAD": {"page": 25, "table": "2.2.3", "value": "31,25"}
+    }
+  },
+  "jobBank": {
+    "url": "https://www.jobbank.gc.ca/wagereport/location/geo25154",
+    "sha256": "fdc0d00ed25eaf520190ee953f447c582f19a072a25d73298ea9705f0400053b",
+    "updated": "2026-11-18",
+    "region": "Montréal Region (Québec)",
+    "period": "2024-2025",
+    "methods": {"SAE": "Small Area Estimation", "LFS": "Labour Force Survey - Statistics Canada"},
+    "columns": ["NOC title", "Low $/h", "Median $/h", "High $/h", "method"],
+    "rows": {
+      "11100": ["Financial auditors and accountants", "25.0", "38.46", "64.1", "LFS"],
+      "11101": ["Financial and investment analysts", "29.55", "44.15", "72.78", "SAE"],
+      "21211": ["Data scientists", "30.0", "45.0", "60.44", "LFS"],
+      "21223": ["Database analysts and data administrators", "26.56", "43.68", "65.21", "SAE"],
+      "21232": ["Software developers and programmers", "30.0", "47.69", "67.3", "LFS"],
+      "21300": ["Civil engineers", "34.4", "50.1", "76.92", "LFS"],
+      "21301": ["Mechanical engineers", "31.7", "44.84", "68.12", "SAE"],
+      "22100": ["Chemical technologists and technicians", "23.0", "28.0", "31.85", "LFS"],
+      "22221": ["User support technicians", "21.0", "32.0", "53.85", "LFS"],
+      "31301": ["Registered nurses and registered psychiatric nurses", "28.0", "41.0", "52.88", "LFS"],
+      "41220": ["Secondary school teachers", "26.83", "44.23", "60.24", "LFS"],
+      "62020": ["Food service supervisors", "16.6", "18.6", "31.25", "LFS"],
+      "63200": ["Cooks", "16.6", "20.0", "25.0", "LFS"],
+      "63202": ["Bakers", "17.22", "20.7", "25.24", "SAE"],
+      "64100": ["Retail salespersons and visual merchandisers", "16.6", "17.5", "25.5", "LFS"],
+      "75201": ["Delivery service drivers and door-to-door distributors", "16.6", "20.0", "32.5", "LFS"],
+      "94140": ["Process control and machine operators, food and beverage processing", "18.07", "23.61", "31.41", "SAE"]
+    }
+  },
+  "statcan": {
+    "46-10-0092-01": {
+      "published": "2026-12-16",
+      "sha256": "44e428c7e00675dfdb650e047e1a7d4f80b8c8d0f8ac2df302e9ff9b30ed03fa",
+      "rows": [
+        {"REF_DATE": "2026-07", "DGUID": "2021S0503462", "Rental unit type": "Apartment - No bedroom", "Estimates": "Average asking rent", "UOM": "Dollars", "VECTOR": "v1675425021", "COORDINATE": "7.1.1", "VALUE": "1240"},
+        {"REF_DATE": "2026-07", "DGUID": "2021S0503462", "Rental unit type": "Apartment - 1 bedroom", "Estimates": "Average asking rent", "UOM": "Dollars", "VECTOR": "v1675425022", "COORDINATE": "7.2.1", "VALUE": "1490"},
+        {"REF_DATE": "2026-07", "DGUID": "2021S0503462", "Rental unit type": "Apartment - 2 bedrooms", "Estimates": "Average asking rent", "UOM": "Dollars", "VECTOR": "v1675425023", "COORDINATE": "7.3.1", "VALUE": "1830"}
+      ]
+    },
+    "17-10-0155-01": {
+      "published": "2026-01-14",
+      "sha256": "4f747e11d50df331c489cb1d81689e0257494d0bfcb76e15faccf1f9f6b04336",
+      "rows": [
+        {"REF_DATE": "2024", "DGUID": "2021A00052466023", "UOM": "Persons", "VECTOR": "v1592182168", "COORDINATE": "847", "VALUE": "1910484"},
+        {"REF_DATE": "2025", "DGUID": "2021A00052466023", "UOM": "Persons", "VECTOR": "v1592182168", "COORDINATE": "847", "VALUE": "1915366"}
+      ]
+    },
+    "14-10-0460-01": {
+      "published": "2026-12-04",
+      "sha256": "e9838c0799917f8d936811f9462aee26b482eac37223b0b1ea00e08749dcd1e9",
+      "rows": [
+        {"REF_DATE": "2026-11", "DGUID": "2021S0503462", "Statistics": "Estimate", "Data type": "Seasonally adjusted", "Labour force characteristics": "Labour force", "UOM": "Persons in thousands", "VECTOR": "v1642719948", "COORDINATE": "1.2.1.1", "VALUE": "2516.8"},
+        {"REF_DATE": "2026-11", "DGUID": "2021S0503462", "Statistics": "Estimate", "Data type": "Seasonally adjusted", "Labour force characteristics": "Unemployment", "UOM": "Persons in thousands", "VECTOR": "v1642719964", "COORDINATE": "1.4.1.1", "VALUE": "161.1"},
+        {"REF_DATE": "2026-11", "DGUID": "2021S0503462", "Statistics": "Estimate", "Data type": "Seasonally adjusted", "Labour force characteristics": "Unemployment rate", "UOM": "Percent", "VECTOR": "v1642719972", "COORDINATE": "1.5.1.1", "VALUE": "6.4"}
+      ]
+    }
+  },
+  "municipalities": {
+    "url": "https://statistique.quebec.ca/fr/fichier/estimations-population-municipalites-selon-groupe-age-et-genre-quebec.xlsx",
+    "sha256": "07163008f051c9142112408ce3490b04682330bc394dfd6e1dce388e471e69f6",
+    "published": "2026-01-14",
+    "sheet": "Municipalités",
+    "columns": ["code", "name", "type", "mrc", "region", "year", "genre", "Total", "0-4", "5-9", "10-14", "15-19", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49", "50-54", "55-59", "60-64", "65-69", "70-74", "75-79", "80-84", "85-89", "90+"],
+    "rows": {
+      "95306": [66023, "Montréal", "V", 66, 6, "2025p", 1, 970840, 43836, 46702, 46504, 47713, 69394, 89559, 95159, 83409, 75079, 66305, 57095, 54234, 53732, 45559, 35215, 27436, 17531, 10380, 5998],
+      "95307": [66023, "Montréal", "V", 66, 6, "2025p", 2, 944526, 41696, 44092, 44278, 46093, 64285, 80641, 83671, 73537, 68902, 62478, 54453, 50594, 50899, 48229, 40870, 34013, 24379, 16976, 14440],
+      "95308": [66023, "Montréal", "V", 66, 6, "2025p", 3, 1915366, 85532, 90794, 90782, 93806, 133679, 170200, 178830, 156946, 143981, 128783, 111548, 104828, 104631, 93788, 76085, 61449, 41910, 27356, 20438]
+    }
+  }
+}
