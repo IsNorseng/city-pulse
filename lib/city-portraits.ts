@@ -4,16 +4,8 @@ import {averageObservation} from './average-data';
 import {observation} from './real-data';
 import {hhCity} from './labor-data';
 import hh from '../data/hh-areas.json';
-import media from '../data/portrait-media.json';
-import type {Rooms} from './budget';
-
-const images = import.meta.glob<string>('../assets/photos/*', {eager:true, query:'?url', import:'default'});
-export function cityPhoto(city: CityKey, type: 'photos' | 'chapterPhotos' | 'housingPhotos' = 'photos') {
-  const photo = media[type][city as keyof typeof media.photos];
-  if (!photo) return;
-  const src = images['../' + photo.localFile];
-  return src ? {...photo, src} : undefined;
-}
+import {montrealStats} from './montreal';
+import type {Bedrooms, Rooms} from './budget';
 
 export type PortraitStat = {
   label: string; value: number; period: string; source: string; url: string;
@@ -21,7 +13,8 @@ export type PortraitStat = {
 };
 
 /** Do not promote regional observations to city statistics or infer a net wage from HH. */
-export function portraitStats(city: CityKey, rooms: Rooms) {
+export function portraitStats(city: CityKey, rooms: Rooms, bedrooms: Bedrooms) {
+  if (city === 'mtl') return montrealStats(bedrooms);
   const rows: PortraitStat[] = [];
   const median = findExtendedFact(city, 'actualMedian');
   const average = averageObservation(city, 'salary');

@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Житие — работа, жильё, покупательная способность и личный бюджет в городах России.",
+  "description": "Житие — работа, жильё, покупательная способность и личный бюджет в городах России и Канады.",
   "engines": {
     "node": ">=22.13.0"
   },
   "scripts": {
     "dev": "node scripts/build-methodology.mjs && vite --host 127.0.0.1",
-    "verify:data": "node scripts/verify-data.mjs && node scripts/verify-additional.mjs && node scripts/verify-market.mjs",
+    "verify:data": "node scripts/verify-data.mjs && node scripts/verify-additional.mjs && node scripts/verify-market.mjs && node scripts/verify-montreal.mjs",
     "typecheck": "tsc --noEmit",
     "test:sectors": "node --test scripts/verify-sector-wages.test.mjs",
     "check": "npm run verify:data && npm run test:sectors && npm run test:budget && npm run typecheck",

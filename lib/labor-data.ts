@@ -9,5 +9,5 @@ export function hhCity(city: CityKey): CitySnapshot | undefined {
 }
 
 export function competitionLevel(value: number) {
-  return snapshot.thresholds.findLast(step => step.min <= value)?.label;
+  return [...snapshot.thresholds].reverse().find(step => step.min <= value)?.label;
 }

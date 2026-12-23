@@ -1,5 +1,6 @@
 import rules from '../data/evidence/ndfl-rules.json' with {type: 'json'};
 
+export type Bedrooms = 0 | 1 | 2;
 export type Rooms = 1 | 2;
 export type Basis = 'net' | 'gross';
 export const expenseNames = {
@@ -13,9 +14,12 @@ export type BudgetDraft = {
   custom: Amounts;
   basis: Basis;
   rooms: Rooms;
+  bedrooms: Bedrooms;
+  // Values in custom always stay in rubles. Changing the editor must not round them.
+  inputCurrency: 'RUB' | 'CAD';
   salarySource?: string;
 };
-export const emptyDraft = (): BudgetDraft => ({custom: {}, basis: 'net', rooms: 1, salarySource: undefined});
+export const emptyDraft = (): BudgetDraft => ({custom: {}, basis: 'net', rooms: 1, bedrooms: 1, inputCurrency: 'RUB', salarySource: undefined});
 export const maxAmount = 10_000_000;
 
 export function validAmount(value: unknown, positive = false): value is number {

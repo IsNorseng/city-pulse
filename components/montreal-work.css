@@ -1,0 +1,73 @@
+.mtl-work .labor-facts { margin-top: 12px; }
+.mtl-work .mtl-wage { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mtl-work .mtl-wage small, .mtl-occupations button > span small {
+  font: 500 12px/1.6 var(--font-sans);
+  color: var(--muted-ink);
+  letter-spacing: 0;
+}
+.mtl-work .mtl-cad, .mtl-occupations button > span small { display: block; margin-top: 3px; }
+.mtl-work .labor-choice > div { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.mtl-work .labor-choice .mtl-wage { margin: 0; }
+.mtl-occupations { list-style: none; margin: 0; padding: 0; }
+.mtl-occupations button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 13px 10px;
+  border-block-start: 1px solid var(--rule);
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.mtl-occupations .mtl-wage { text-align: right; font-size: 16px; }
+.mtl-occupations button:hover { background: var(--paper); }
+.mtl-occupations [aria-pressed=true] { background: #f0e6e7; font-weight: 700; }
+.mtl-occupations [aria-pressed=true] .labor-track span { background: var(--wine); }
+.mtl-market {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 20px 0 0;
+  border-block-start: 1px solid var(--rule);
+  gap: 14px;
+  padding-top: 16px;
+}
+.mtl-market dt { color: var(--muted-ink); font-size: 13px; line-height: 1.5; }
+.mtl-market dd { margin: 8px 0 0; }
+.mtl-market strong {
+  font: 400 clamp(24px, 2.25vw, 36px)/1.3 var(--font-editorial);
+  letter-spacing: -.035em;
+}
+@media (min-width: 851px) {
+  .mtl-work .labor-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1140px) {
+  .mtl-market { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 850px) {
+  .mtl-work .labor-fact {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 14px;
+    padding: 14px 16px;
+  }
+  .mtl-work .labor-fact .mtl-wage { margin: 0; font-size: 24px; text-align: right; }
+  .mtl-occupations button { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  .mtl-occupations .labor-track { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 480px) {
+  .mtl-work .labor-fact .mtl-wage { font-size: 22px; }
+  .mtl-work .labor-fact h2 { font-size: 14px; }
+  .mtl-market { grid-template-columns: minmax(0, 1fr); }
+  .mtl-market > div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .mtl-market dd { text-align: right; margin: 0; }
+  .mtl-market dt { overflow-wrap: anywhere; }
+}
+@media (max-width: 375px) {
+  .mtl-work .labor-fact { flex-direction: column; align-items: start; }
+  .mtl-work .labor-fact .mtl-wage { text-align: left; }
+}

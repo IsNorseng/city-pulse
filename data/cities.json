@@ -2,19 +2,36 @@
   "spb": {
     "name": "Санкт-Петербург",
     "locative": "Петербурге",
-    "edition": "Ж / СПБ / 002",
+    "edition": "Ж / СПБ / 003",
     "titleLines": ["Санкт-", "Петербург"],
-    "photoPosition": "50% 48%",
+    "artRow": 0,
+    "alt": "Акварельная панорама Петербурга с Невы",
+    "currency": "RUB",
+    "country": "RU",
     "hhAreaId": "2",
     "region": "Санкт-Петербург"
   },
   "krd": {
     "name": "Краснодар",
     "locative": "Краснодаре",
-    "edition": "Ж / КРД / 002",
+    "edition": "Ж / КРД / 003",
     "titleLines": ["Краснодар"],
-    "photoPosition": "50% 48%",
+    "artRow": 1,
+    "alt": "Краснодарский парк и стадион в зелени",
+    "currency": "RUB",
+    "country": "RU",
     "hhAreaId": "53",
     "region": "Краснодарский край"
+  },
+  "mtl": {
+    "name": "Монреаль",
+    "locative": "Монреале",
+    "edition": "Ж / MTL / 003",
+    "titleLines": ["Монреаль"],
+    "artRow": 2,
+    "alt": "Осенний Монреаль у реки Святого Лаврентия",
+    "currency": "CAD",
+    "country": "CA",
+    "region": "Квебек"
   }
 }

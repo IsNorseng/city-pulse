@@ -1,8 +1,11 @@
-import type {ReactNode} from 'react';
+import type {CSSProperties,ReactNode} from 'react';
 import {ArrowUpRight, BriefcaseBusiness, Building2, House, Info, Plus, Wallet} from 'lucide-react';
 import {TabsList,TabsTrigger} from '@/components/ui/tabs';
 import {cities,cityKeys,money,type CityKey} from '@/lib/pulse-data';
-import {cityPhoto,portraitStats} from '@/lib/city-portraits';
+import context from '@/data/mtl-context.json';
+import {pppRate,pppYear} from '@/lib/ppp';
+import {AgeSexPyramid} from './pulse-demography';
+import {portraitStats} from '@/lib/city-portraits';
 import {formatExtendedNumber,findExtendedFact} from '@/lib/extended-data';
 import {hhCity} from '@/lib/labor-data';
 import hh from '@/data/hh-areas.json';
@@ -26,7 +29,7 @@ type Navigation = {onNavigate:(view:View)=>void};
 export function CityPublicationShell({city,onCityChange,view,onNavigate,children}: Navigation & {
   city: CityKey; view:View; onCityChange:(key:CityKey)=>void; children:ReactNode;
 }) {
-  return <div className="city-publication">
+  return <div className="city-publication" style={{'--city-y':cities[city].artRow*50+'%'} as CSSProperties}>
     <a href="#publication-content" className="publication-skip">Перейти к содержанию</a>
     <header className="publication-rail">
       <div className="publication-identity">
@@ -61,7 +64,8 @@ export function CityPublicationShell({city,onCityChange,view,onNavigate,children
       <footer className="publication-simple-footer">
         <span>Житие · {cities[city].edition} · Данные за разные периоды</span>
         <a href="methodology.html" target="_blank" rel="noreferrer">Источники и методика</a>
-        <a href="media-credits.html" target="_blank" rel="noreferrer">Фотографии и лицензии</a>
+        <a href="overview.html">Версия без JavaScript</a>
+        <a href="media-credits.html" target="_blank" rel="noreferrer">Иллюстрации и шрифты</a>
       </footer>
     </main>
   </div>;
@@ -69,12 +73,8 @@ export function CityPublicationShell({city,onCityChange,view,onNavigate,children
 
 function CityCover({city}: {city: CityKey}) {
   const issue = cities[city];
-  const photo = cityPhoto(city);
   return <section className="portrait-cover">
-    {photo && <figure className="portrait-panorama">
-      <img src={photo.src} alt={photo.alt} style={{objectPosition:issue.photoPosition}} fetchPriority="high"/>
-      <figcaption><a href="media-credits.html" target="_blank" rel="noreferrer">{photo.author} · {photo.capturedAt.slice(0,4)}</a></figcaption>
-    </figure>}
+    <div className="portrait-panorama" role="img" aria-label={issue.alt}/>
     <div className="portrait-cover-heading">
       <p className="portrait-edition-line">{issue.edition} <span>Экономика города</span></p>
       <h1 id="portrait-title" aria-label={issue.name} tabIndex={-1}>
@@ -86,33 +86,39 @@ function CityCover({city}: {city: CityKey}) {
 
 function MainFacts({scenario}: {scenario: Scenario}) {
   const {city,draft} = scenario;
-  const rows = portraitStats(city,draft.rooms);
+  const rows = portraitStats(city,draft.rooms,draft.bedrooms);
   return <section className="portrait-fact-strip" aria-label="Экономика города за месяц">
     <dl className="portrait-facts">{rows.map(stat=><div className="portrait-fact" key={stat.label}>
       <dt>{stat.label}</dt>
       <dd>
-        <strong>{money(stat.value,stat.decimals)}{stat.unit !== '' && <small> ₽</small>}</strong>
+        <strong>{money(stat.value,stat.decimals)}{stat.unit !== '' && <small>{stat.unit === '%' ? '%' : ' ₽'}</small>}{city==='mtl' && stat.unit !== '%' && <small className="ppp-unit"> ППС</small>}</strong>
         <span>{stat.caption}</span>
-        <span>{stat.period} · <a href={stat.url} target="_blank" rel="noreferrer">{stat.source}</a></span>
+        <span>{city==='mtl' && stat.source==='ISQ' && 'Регион · '}{stat.period} · <a href={stat.url} target="_blank" rel="noreferrer">{stat.source}</a></span>
         <details>
           <summary aria-label={'О показателе «'+stat.label+'»'}><Info size={15}/></summary>
           <p>{stat.note}</p>
         </details>
       </dd>
     </div>)}</dl>
+    <p className="ppp-strip">
+      <strong>Рубли по ППС</strong>
+      <span>1 CAD ≈ {money(pppRate,2)} ₽ по средним ценам двух стран за {pppYear} год.</span>
+      <a href="methodology.html#ppp" target="_blank" rel="noreferrer">Методика <ArrowUpRight aria-hidden="true" size={13}/></a>
+      <a href="overview.html" target="_blank" rel="noreferrer">Зарплаты трёх городов <ArrowUpRight aria-hidden="true" size={13}/></a>
+    </p>
   </section>;
 }
 
 function Chapter({city,kind,onNavigate}: Navigation & {city:CityKey;kind:'work'|'housing'}) {
   const work = kind === 'work';
-  const picture = cityPhoto(city,work?'chapterPhotos':'housingPhotos');
+  const canadian = city === 'mtl';
   const market = hhCity(city);
   return <button className="chapter" onClick={()=>onNavigate(kind)}>
-    {picture && <img src={picture.src} loading="lazy" alt=""/>}
+    <i aria-hidden="true" className={'sketch '+kind}/>
     <span><small>{work ? '01 / Работа' : '02 / Жильё'}</small>
-      <strong>{work?'Зарплаты и конкуренция':'Аренда и покупка'}</strong>
+      <strong>{work?'Зарплаты и конкуренция':canadian?'Аренда жилья':'Аренда и покупка'}</strong>
       <span>{work && market ? formatExtendedNumber(market.overall,1)+' резюме на вакансию · hh.ru · '+hh.period.toLowerCase() :
-        work ? 'Предложения и начисления' : 'Цены и доля вашего дохода'}</span>
+        work ? 'Ставки по профессиям и вакансии' : 'Цены и доля вашего дохода'}</span>
     </span>
     <ArrowUpRight aria-hidden="true" size={20}/>
   </button>;
@@ -120,7 +126,8 @@ function Chapter({city,kind,onNavigate}: Navigation & {city:CityKey;kind:'work'|
 
 export function CityPortraitOverview({scenario,onNavigate}: Navigation & {scenario: Scenario}) {
   const {city} = scenario;
-  const population = findExtendedFact(city,'population');
+  const pop = context.population;
+  const population = city === 'mtl' ? pop : findExtendedFact(city,'population');
   return <>
     <CityCover city={city}/>
     <MainFacts scenario={scenario}/>
@@ -133,9 +140,13 @@ export function CityPortraitOverview({scenario,onNavigate}: Navigation & {scenar
       {population?.value!=null && <details className="fold" key={'population-'+city}>
         <summary><span>Население и демография</span>
           <span>{money(population.value)} человек · {population.period.toLowerCase()}</span><Plus aria-hidden="true"/></summary>
-        <PopulationSection city={city}/>
+        {city === 'mtl' ? <>
+          <p className="section-copy">{pop.geo} · {pop.previousPeriod.toLowerCase()} — {money(pop.previous)} жителей.
+            За год изменение составило {pop.change>0?'+':''}{money(pop.change)} человек. {pop.scope} <a href={pop.url} target="_blank" rel="noreferrer">{pop.source}</a></p>
+          <AgeSexPyramid city={city}/>
+        </> : <PopulationSection city={city}/>}
       </details>}
-      {Object.hasOwn(extra.cities,city) && <details className="fold" key={'extra-'+city}>
+      {Object.prototype.hasOwnProperty.call(extra.cities,city) && <details className="fold" key={'extra-'+city}>
         <summary><span>Ещё о городе</span><span>Транспорт, районы, образование и культура</span><Plus aria-hidden="true"/></summary>
         <AdditionalSection city={city}/>
       </details>}

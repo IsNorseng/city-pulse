@@ -37,7 +37,8 @@ export function verifyAdditionalHhTrends():HhPair[]{
     const city=record.cityKey;
     if(record.id!=='hhIndex'&&record.id!=='offeredMedian') throw new Error('Unknown HH trend indicator.');
     const id=record.id,metric=allowedMetrics[id],key=`${city}/${id}`;
-    if(seen.has(key)||record.areaId!==cities[city].hhAreaId||record.metric!==metric||record.monthIndex!==8)
+    const location=cities[city];
+    if(!('hhAreaId' in location)||seen.has(key)||record.areaId!==location.hhAreaId||record.metric!==metric||record.monthIndex!==8)
       throw new Error(`Additional HH trend selection mismatch: ${key}`);
     seen.add(key);
     const area=hhArchive.cities[record.areaId as keyof typeof hhArchive.cities];

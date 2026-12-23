@@ -6,7 +6,7 @@
 .publication-skip{position:fixed;top:-100px;left:20px;z-index:100;padding:12px 20px;background:var(--ink);color:#fff}.publication-skip:focus{top:15px}
 .publication-rail{position:sticky;top:0;align-self:start;grid-column:1;grid-row:1;height:100dvh;display:flex;flex-direction:column;overflow-y:auto;border-right:1px solid var(--rule);background:#faf7f2;z-index:25;padding:25px 0 18px;scrollbar-width:thin}
 .publication-identity{padding:0 19px 25px;border-bottom:1px solid var(--rule)}
-.publication-wordmark{display:block;color:#161619;text-decoration:none!important}.publication-wordmark strong{display:block;font:400 47px/.98 Prata,Georgia,serif;letter-spacing:-3.7px;white-space:nowrap}.publication-wordmark strong>span{color:#945a70;letter-spacing:-3px}.publication-descriptor{display:block;margin-top:15px;font:500 9px/1.7 Manrope,Arial,sans-serif;letter-spacing:1.9px;text-transform:uppercase;color:#615b61}
+.publication-wordmark{display:block;color:#282128;text-decoration:none!important}.publication-wordmark strong{display:block;font:400 47px/.98 Prata,Georgia,serif;letter-spacing:-3.7px;white-space:nowrap}.publication-wordmark strong>span{color:#945a70;letter-spacing:-3px}.publication-descriptor{display:block;margin-top:15px;font:500 9px/1.7 Manrope,Arial,sans-serif;letter-spacing:1.9px;text-transform:uppercase;color:#615b61}
 .publication-navigation{display:flex!important;flex-direction:column!important;align-items:stretch!important;height:auto!important;width:100%!important;background:transparent!important;border-radius:0!important;padding:15px 8px!important;gap:3px!important}
 .publication-nav-item{flex:none!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;min-height:46px!important;height:auto!important;padding:10px 12px!important;border-radius:3px!important;box-shadow:none!important;color:#423c42!important;font:400 15px Prata,Georgia,serif!important}.publication-nav-item svg{flex-shrink:0;stroke-width:1.5;width:19px;height:19px}.publication-nav-item[data-state=active]{background:#e9dbde!important;color:#362b32!important}.publication-nav-item:hover{background:#f0e7e5!important}
 .publication-rail-tools{position:relative;padding:16px 19px 0;border-top:1px solid var(--rule);margin-top:8px}.publication-city-list>p{font-size:10px;color:#6a6268;text-transform:uppercase;letter-spacing:1px;margin:0 0 8px}.publication-city-list button{display:flex;align-items:center;gap:8px;border:0;padding:10px 0;min-height:44px;background:transparent;font:400 13px Prata,Georgia,serif;color:#625a60;text-align:left;width:100%}.publication-city-list button>span{width:5px;height:5px;flex:none;border-radius:50%;background:transparent}.publication-city-list button[aria-pressed=true]{color:#7c4e62}.publication-city-list button[aria-pressed=true]>span{background:#8d5d71}.publication-city-select{display:block;min-width:0}.publication-city-select select{width:100%;min-height:44px;border:0;border-radius:0;color:#4a454c;background:transparent;font:13px Manrope,Arial,sans-serif;padding:6px 0;cursor:pointer}
@@ -15,8 +15,8 @@
 .publication-simple-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;border-top:1px solid var(--rule);padding:22px 0;margin:35px 40px 0;font-size:12px;color:#615964}.publication-simple-footer a{color:#6c4d5a;text-decoration:underline;text-underline-offset:3px}
 .city-publication .panel,.city-publication .profile-card{background:#fbf9f5;border-radius:0;box-shadow:none}.city-publication .page-heading h1,.city-publication .profile-card h3,.city-publication .profile-overview h2,.city-publication .profile-section h2,.city-publication .demography-heading h2,.city-publication .sector-heading h2{font-family:Prata,Georgia,serif}.city-publication .source-link,.city-publication .profile-source-link,.city-publication .text-button{color:#73515f}.city-publication .spending-track>span{background:#80616e}.city-publication .budget-outcome{background:#eee0e4;border-top-color:#80616e;border-radius:0;top:28px}.city-publication .budget-hero-value{font-family:Prata,Georgia,serif;font-size:clamp(37px,4vw,60px)}.city-publication .budget-pending .budget-hero-value{font-size:31px}.city-publication .primary-button{background:#80616e;border-color:#80616e}.city-publication .publication-kicker{font-size:12px;letter-spacing:1px;color:#73515f}.city-publication h1:focus-visible{outline:2px solid #80616e;outline-offset:8px}.source-sheet{font-family:Manrope,Arial,sans-serif}.source-sheet [data-slot=sheet-title]{font-family:Prata,Georgia,serif}.city-publication .panel.sector-panel{--sector-ink:#29282d;--sector-muted:#58535c;--sector-accent:#80616e;--sector-milk:#f6f2ec}
 @media(prefers-reduced-motion:reduce){.city-publication *{scroll-behavior:auto!important;transition:none!important}}
-/* Edition 002 — landscape masthead, four destinations and a monthly comparison. */
-.city-publication {--wine:#73465b; --muted-ink:#625961; --gutter:clamp(22px,3vw,52px)}
+/* Edition 003 — landscape masthead, four destinations and a monthly comparison. */
+.city-publication {--paper:#faf7f1; --wine:#73465b; --muted-ink:#625961; --gutter:clamp(22px,3vw,52px)}
 .publication-city-select {display:none}
 .publication-main {width:100%;max-width:1700px;margin-inline:auto}
 .publication-content {padding:32px var(--gutter) 0}
@@ -28,16 +28,14 @@
 .city-publication .page-heading {margin-bottom:22px;padding-bottom:18px}
 .city-publication .page-heading h1 {font-size:clamp(31px,3.4vw,56px)}
 .city-publication :is(.page-heading,.comparison-title,.real-summary) .eyebrow {margin-bottom:9px}
-.portrait-cover {position:relative;isolation:isolate;container-type:inline-size;min-height:240px;display:flex;align-items:center}
-.portrait-panorama {position:absolute;inset:0;z-index:-1;margin:0}
-.portrait-panorama img,.housing-lead img {width:100%;height:100%;object-fit:cover;display:block}
-.portrait-panorama:after {content:'';position:absolute;inset:0;background:linear-gradient(95deg,#f6f2ec 2%,#f6f2eceb 18%,#f6f2ec75 46%,#f6f2ec00 74%)}
-.portrait-panorama figcaption,.housing-lead figcaption {position:absolute;z-index:2;bottom:9px;right:11px;font-size:10px;line-height:1.7}
-.portrait-panorama a,.housing-lead figcaption a {display:block;background:#faf7f2e8;color:#41363c;padding:4px 10px}
+.portrait-cover {position:relative;isolation:isolate;container-type:inline-size;min-height:240px;display:flex;align-items:center;overflow:hidden;background:#fcf6ed}
+.portrait-cover:before {content:'';width:81%;aspect-ratio:3;position:relative;flex:none;margin-right:-81%}
+.portrait-panorama {position:absolute;inset:0 0 0 auto;width:81%;z-index:-1;background:url('../assets/illustrations/atlas.webp') center var(--city-y)/100% 300% no-repeat}
+.portrait-panorama:after {content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fcf6ed 0%,#fcf6edcf 18%,#fcf6ed24 46%,transparent 63%)}
 .portrait-cover-heading {padding:24px var(--gutter) 28px;pointer-events:none}
 .portrait-edition-line {display:flex;align-items:center;gap:18px;font:700 10px/1.4 var(--font-sans);text-transform:uppercase;letter-spacing:1.8px;color:#613d4b}
 .portrait-edition-line span {border-left:1px solid #98687e;padding-left:18px}
-.portrait-cover h1 {font:400 clamp(66px,7.7cqw,112px)/1.01 var(--font-editorial);letter-spacing:-.058em;color:#161619;margin:18px 0 0;text-shadow:0 0 18px #f6f2ec70}
+.portrait-cover h1 {font:400 clamp(66px,7.7cqw,112px)/1.01 var(--font-editorial);letter-spacing:-.058em;color:#282128;margin:18px 0 0;text-shadow:0 0 18px #f6f2ec70}
 .portrait-cover h1 span {display:block}
 .portrait-facts {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin:0;padding:0;border-block:1px solid var(--rule);background:#fbf9f5}
 .portrait-fact {position:relative;min-width:0;padding:19px clamp(15px,1.8vw,33px) 18px;border-right:1px solid var(--rule)}
@@ -85,7 +83,6 @@
 .chapters {display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:28px 0}
 .chapter {display:flex;align-items:center;gap:18px;border-block:1px solid var(--rule);text-align:left;min-width:0;padding:14px 0}
 .chapter>svg {margin-left:auto;color:var(--wine);flex:none}
-.chapter img {width:clamp(85px,8vw,136px);height:105px;object-fit:cover}
 .chapter>span {display:grid;gap:5px;min-width:0}
 .chapter small {font-size:10px;color:var(--wine);text-transform:uppercase;letter-spacing:1.3px}
 .chapter strong {font:400 clamp(19px,1.6vw,27px)/1.3 var(--font-editorial);letter-spacing:-.6px}
@@ -103,8 +100,6 @@
 .real-wages table {margin:12px 0}
 .housing-lead {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-bottom:26px}
 .housing-lead .panel {margin:0}
-.housing-lead figure {position:relative;min-height:230px}
-.housing-lead img {position:absolute;inset:0}
 .housing-lead .income-controls,.housing-lead .editorial-action {margin-top:24px}
 .housing-lead .income-controls {margin-bottom:15px}
 .housing-lead .hero-number {font-family:var(--font-editorial)}
@@ -131,7 +126,6 @@
 }
 @media(max-width:820px) {
   .comparison-layout,.chapters,.housing-lead {grid-template-columns:minmax(0,1fr)}
-  .housing-lead figure {min-height:180px}
   .chapters {gap:0}
   .chapter+.chapter {border-top:0}
   .portrait-facts {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -150,8 +144,6 @@
   .portrait-edition-line {font-size:9px;gap:9px;letter-spacing:1px}
   .portrait-edition-line span {padding-left:9px}
   .portrait-cover h1 {font-size:clamp(39px,12.5cqw,56px);margin-top:12px}
-  .portrait-panorama:after {background:linear-gradient(95deg,#f6f2ecfa,#f6f2ec9c 52%,#f6f2ec0a 100%)}
-  .portrait-panorama figcaption {max-width:96%;font-size:9px}
   .portrait-fact {padding:14px 12px}
   .portrait-fact dt {font-size:12px;min-height:36px;padding-right:18px}
   .portrait-fact dd {font-size:11px}
@@ -168,7 +160,6 @@
   .comparison-data th:nth-child(4) {width:28%}
   .comparison-action .editorial-action,.housing-lead .editorial-action {width:100%}
   .chapter {gap:11px}
-  .chapter img {width:70px;height:95px}
   .chapter strong {font-size:18px}
   .chapter span span {font-size:11px}
   .chapter svg {width:15px}
@@ -194,6 +185,58 @@
   .portrait-fact dd>strong {margin-top:8px}
   .portrait-fact dd {line-height:1.5}
   .portrait-fact {padding-block:12px}
-  .portrait-edition-line {background:linear-gradient(90deg,#f6f2ec00,#f6f2ecbb);width:fit-content}
   .overview-body {padding-top:17px}
+}
+
+/* The three panoramas and nine vignettes share a city axis. */
+.sketch {flex:none;display:block;aspect-ratio:1;background:url('../assets/illustrations/sketches.webp') var(--sketch-x,0%) var(--city-y)/300% 300% no-repeat;mix-blend-mode:multiply}
+.sketch.housing {--sketch-x:50%}
+.sketch.still-life {--sketch-x:100%;width:clamp(100px,12vw,170px);margin:8px auto}
+.chapter .sketch {width:clamp(84px,8vw,136px)}
+.housing-lead>.sketch {width:min(100%,480px);place-self:center;mask-image:radial-gradient(ellipse 70% 70%,black 64%,transparent 100%)}
+.city-publication .budget-outcome {background:#f4e8e5}
+.budget-foreign {font-size:15px;color:var(--wine);margin-bottom:8px}
+.ppp-strip {display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap;background:#f4ebe5;margin:0;padding:12px var(--gutter);font-size:13px;line-height:1.55;color:#514448}
+.ppp-strip>span {margin-right:auto}
+.portrait-fact dd>strong .ppp-unit {font:600 11px var(--font-sans);letter-spacing:0;color:var(--wine)}
+.ppp-strip strong {font:16px var(--font-editorial)}
+.ppp-strip a {display:inline-flex;align-items:center;gap:3px;text-decoration:underline;text-underline-offset:4px;color:var(--wine)}
+.rent-options {display:grid;gap:8px;margin-top:16px}
+.rent-options>div {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:13px}
+.rooms.bedrooms button,.rent-options .rooms button {font-size:12px;padding:5px 10px}
+.comparison-data tbody th small {display:block;font:500 12px/1.5 var(--font-sans);color:var(--muted-ink)}
+.comparison-data tbody tr:last-child:not(:first-child) {border-top:3px double var(--rule)}
+.city-publication .amount-box[data-cad=true] input {padding-right:42px}
+.amount-box[data-cad=true]>span {font-size:12px;top:14px}
+.city-publication .housing-lead .section-heading {flex-wrap:wrap}
+@media(max-width:1100px){
+  .ppp-strip {font-size:12px}
+  .ppp-strip a {margin-left:0}
+}
+@media(max-width:820px){
+  .housing-lead>.sketch {width:min(80%,310px)}
+  .rent-options {display:flex;justify-content:space-between;flex-wrap:wrap}
+  .rent-options>div {flex:1 1 auto}
+  .portrait-cover {min-height:0}
+  .portrait-panorama {width:90%}
+  .portrait-cover:before {width:90%;margin-right:-90%}
+  .portrait-cover-heading {padding:20px var(--gutter)}
+}
+@media(max-width:600px){
+  .portrait-cover {align-items:flex-start}
+  .portrait-cover:before {width:110%;margin-right:-110%;margin-top:76px}
+  .portrait-panorama {inset:auto 0 0 auto;aspect-ratio:3;width:110%}
+  .portrait-panorama:after {background:linear-gradient(180deg,#fcf6ed,transparent 30%),linear-gradient(90deg,#fcf6edbb,transparent 60%)}
+  .portrait-cover h1 {font-size:clamp(38px,10.1cqw,57px)}
+  .portrait-cover h1 span {display:inline}
+  .portrait-cover h1[aria-label="Санкт-Петербург"] {font-size:9.3cqw}
+  .ppp-strip {display:flex;gap:3px 15px;padding:14px var(--gutter)}
+  .ppp-strip strong {font-size:15px}
+  .ppp-strip>span {width:100%}
+  .ppp-strip a {padding:3px 0}
+  .chapter .sketch {width:75px}
+  .rent-options .rooms button,.rooms.bedrooms button {font-size:12px;padding:6px 7px}
+  .comparison-data tbody th small {font-size:11px}
+  .sketch.still-life {width:82px;margin:10px 0 0 auto;float:right}
+  .budget-privacy {padding-right:4px}
 }

@@ -6,6 +6,7 @@ export default defineConfig({
   base: './',
   plugins: [react()],
   build: {
+    target: 'es2020',
     // Keep dependencies cached when an edition updates the city figures.
     rolldownOptions: {
       output: {codeSplitting: {groups: [{name: 'vendor', test: /node_modules/}]}},

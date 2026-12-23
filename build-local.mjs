@@ -23,7 +23,7 @@ await build({
   resolve:{alias:{'@':root}},
   define:{'process.env.NODE_ENV':'"production"'},
   build:{
-    outDir:local, emptyOutDir:true,
+    target:'es2020', outDir:local, emptyOutDir:true,
     lib:{entry:path.join(root,'local-entry.tsx'),name:'Zhitie',formats:['iife'],fileName:'zhitie'},
     cssCodeSplit:false, minify:true,
   },

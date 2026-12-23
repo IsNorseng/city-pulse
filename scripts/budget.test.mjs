@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {emptyDraft, calculateBudget, purchasingPower, comparableRent, netSalary} from '../lib/budget.ts';
+import {cadToRub, pppRate, rubToCad, weeklyToMonthly} from '../lib/ppp.ts';
 import {verifyMarket} from './verify-market.mjs';
 
 const read = file => JSON.parse(readFileSync(new URL('../data/' + file + '.json', import.meta.url)));
@@ -70,4 +71,25 @@ test('unobserved cities do not inherit the publication or invalidate existing ex
   const wages = read('real-wages');
   wages.find(row=>row.cityKey==='krd').geoLevel='city';
   assert.throws(()=>verifyMarket({wages}));
+});
+
+
+test('national consumption PPP converts Canadian wages without first rounding the factor',()=>{
+  const {weekly,hourly} = read('mtl-pay');
+  assert(Math.abs(pppRate-24.397923448992568)<1e-12);
+  assert.equal(Math.round(cadToRub(weeklyToMonthly(weekly.median))),116413);
+  assert.equal(Math.round(cadToRub(weeklyToMonthly(weekly.mean))),133513);
+  assert.equal(Math.round(cadToRub(hourly.median)),732);
+  for (const n of [0, 0.01, 1490, 3300.78, 60000]) assert(Math.abs(rubToCad(cadToRub(n))-n)<1e-9);
+});
+
+test('Canadian housing uses bedrooms and net income, separate from the Russian offers',()=>{
+  const rents = read('mtl-context').rentals;
+  assert.deepEqual(rents.map(a=>Math.round(cadToRub(a.value))),[30253,36353,44648]);
+  assert(!comparableRent(get('spb',1),rents[1]));
+  const net = cadToRub(4000), rent = cadToRub(rents[1].value);
+  const result = calculateBudget(draft({income:net,food:0,transport:0}),rent);
+  assert.equal(result.net,net);
+  assert.equal(purchasingPower(net,rent).share.toFixed(2),'37.25');
+  assert.equal(rubToCad(result.left).toFixed(2),'2510.00');
 });
