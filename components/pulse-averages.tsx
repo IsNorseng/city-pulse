@@ -1,49 +1,101 @@
 "use client";
-import type {CityKey} from '@/lib/pulse-data';
-import {averageObservations} from '@/lib/average-data';
 
-function humanDate(value:string) {
-  const parts = /^\d{4}-\d{2}-\d{2}$/.test(value)
-    ? value.split('-').map(Number)
-    : value.split('.').reverse().map(Number);
-  return new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'})
-    .format(new Date(parts[0],parts[1]-1,parts[2])).replace(/\.$/,'');
+import type {ReactNode} from 'react';
+import {ArrowRight, ArrowUpRight} from 'lucide-react';
+import snapshot from '@/data/hh-areas.json';
+import {hhCity} from '@/lib/labor-data';
+import {averageObservation} from '@/lib/average-data';
+import {findExtendedFact, formatExtendedDate} from '@/lib/extended-data';
+import {money, type CityKey} from '@/lib/pulse-data';
+import {sectorWagesForCity} from '@/lib/sector-wages';
+
+export type SalaryProps = {
+  city: CityKey;
+  onUseSalary: (value: number, label: string) => void;
+};
+
+type SalaryRecord = {
+  value: number | null;
+  basis: string;
+  geo: string;
+  period: string;
+  source: string;
+  url: string;
+  scope: string;
+  dateChecked: string;
+  locator: string;
+};
+
+function SalaryFact({label, row, note, children}: {
+  label: string;
+  row: SalaryRecord;
+  note: string;
+  children?: ReactNode;
+}) {
+  if (row.value === null) return null;
+  return <article className="labor-fact">
+    <h2>{label}</h2>
+    <strong>{money(row.value)} ₽<small> / мес.</small></strong>
+    <p>{row.geo} · {row.period}</p>
+    <p className="labor-muted">{row.basis === 'gross' ? 'До НДФЛ' : row.basis === 'net' ? 'На руки' : 'До или после налога — не указано'}. {note}</p>
+    <div className="labor-fact-actions">
+      <details className="labor-source">
+        <summary>Источник и охват</summary>
+        <a href={row.url} target="_blank" rel="noreferrer">{row.source} <ArrowUpRight size={13} aria-hidden="true" className="inline align-middle"/></a>
+        <p>{row.scope}</p>
+        <p>{row.locator} Проверено {formatExtendedDate(row.dateChecked)}.</p>
+      </details>
+      {children}
+    </div>
+  </article>;
 }
 
-export function AverageSection({city,onUseSalary}:{city:CityKey;onUseSalary:(value:number)=>void}) {
-  const rows=averageObservations[city];
-  const hasFoodMinimum=rows.some(row=>row.id==='foodMinimum');
-  if(!rows.length) return null;
+/** Annual official totals take precedence over interim reports kept in the archive. */
+export function AverageSection({city, onUseSalary}: SalaryProps) {
+  const sectorData = sectorWagesForCity(city);
+  const official = averageObservation(city, 'salary');
+  const annual = sectorData?.frequency === 'annual' ? {
+    ...sectorData.overall,
+    geo: sectorData.geo,
+    period: sectorData.period,
+    source: sectorData.source.name,
+    url: sectorData.source.url,
+    basis: sectorData.basis,
+    scope: sectorData.scope,
+    dateChecked: sectorData.checkedAt,
+  } : official && /^\d{4} год$/.test(official.period) ? official : undefined;
+  const median = findExtendedFact(city, 'actualMedian');
+  const hh = hhCity(city);
+  const offer = hh && {
+    value: hh.offeredMedian,
+    basis: snapshot.basis,
+    geo: hh.geo,
+    period: snapshot.period,
+    source: snapshot.source,
+    url: hh.url,
+    scope: 'Предложения работодателей в вакансиях hh.ru по всем профессиональным областям.',
+    dateChecked: snapshot.checkedAt,
+    locator: snapshot.salaryLocator,
+  };
+  if (!annual && !median && !offer) return null;
 
-  return <section className="panel average-section">
-    <div className="section-heading">
-      <div><p className="eyebrow">ОФИЦИАЛЬНЫЕ ОРИЕНТИРЫ</p><h2>Зарплата и расходы</h2></div>
+  return <section aria-label="Заработок и предложения">
+    <div className="labor-facts">
+      {median && <SalaryFact
+        label={median.geoLevel === 'region' ? 'Медиана по региону' : 'Медиана начислений'}
+        row={median}
+        note="Половине работников начислили не больше этой суммы. Без малого бизнеса."
+      />}
+      {annual && <SalaryFact label="Средняя зарплата" row={annual}
+        note={sectorData ? 'Работники организаций всех отраслей.' : annual.scope}>
+        {annual.basis === 'gross' && <button type="button" className="text-button"
+            onClick={() => onUseSalary(annual.value, `Средняя зарплата · ${annual.geo} · ${annual.period} · ${annual.source}`)}>
+          В бюджет <ArrowRight size={15} aria-hidden="true"/>
+        </button>}
+      </SalaryFact>}
+      {offer && <SalaryFact label="Медиана предложений hh.ru" row={offer}
+        note={`В резюме ожидают ${money(hh.expectedMedian)} ₽ (медиана).`}/>}
     </div>
-    <p className="section-copy">Средняя зарплата — ориентир, а не доход большинства.{hasFoodMinimum&&' Минимальный набор продуктов не равен фактическим расходам на питание.'}</p>
-    <div className="average-grid">
-      {rows.map(row=>{
-        const isSalary=row.id==='salary';
-        const isFoodMinimum=row.id==='foodMinimum';
-        const number=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:row.decimals,maximumFractionDigits:row.decimals}).format(row.value);
-        return <article className="average-card" key={row.id}>
-          <h3>{isFoodMinimum?'Минимальный набор продуктов':row.label}</h3>
-          {isSalary&&<p className="average-note"><strong>{row.basis==='gross'?'До налога':'До или после налога — не уточнено'}</strong></p>}
-          <div className="hero-number">{number}<span>{row.unit}</span></div>
-          <p className="average-note"><strong>{row.period}</strong> · {row.geo}</p>
-          {row.change!==null&&<p className="average-change">{row.change>0?'+':''}{new Intl.NumberFormat('ru-RU').format(row.change)}% · {row.changeLabel?.toLowerCase()}</p>}
-          <p className="section-copy">{row.description}</p>
-          {isSalary&&row.basis==='unspecified'&&<p className="average-note">Источник не уточняет, до или после налога указана сумма.</p>}
-          {isFoodMinimum&&<p className="average-note">Это стоимость минимального набора продуктов, а не средние фактические траты на питание.</p>}
-          <p className="average-note">{row.scope}</p>
-          <a className="source-link" href={row.url} target="_blank" rel="noreferrer">Источник: {row.source}</a>
-          <p className="average-note">{row.published&&<>Опубликовано {humanDate(row.published)}. </>}Проверено {humanDate(row.dateChecked)}.</p>
-          {isSalary&&row.basis==='gross'&&<>
-            <button type="button" className="outline-button" onClick={()=>onUseSalary(row.value)}>Подставить зарплату в бюджет</button>
-            <p className="average-note">В поле дохода будет подставлена сумма до налога. Свои расходы укажите отдельно.</p>
-          </>}
-        </article>;
-      })}
-    </div>
-    <p className="average-note">Официальные ориентиры относятся к 2025 году, цены жилья — к 2026 году. Свои расходы можно указать во вкладке «Расходы».</p>
+    <p className="labor-note">Суммы указаны в ценах своего периода. Охват и даты различаются. Данные hh.ru относятся к вакансиям и резюме.</p>
   </section>;
 }

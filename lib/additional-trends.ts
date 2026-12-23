@@ -1,6 +1,6 @@
-import {cities,money,type CityKey} from './pulse-data';
+import {cities,isCity,money,type CityKey} from './pulse-data';
 import {observation} from './real-data';
-import {averageObservation} from './average-data';
+
 import {findExtendedFact} from './extended-data';
 import hhExcerpt from '../data/additional-hh-trends.json';
 import hhArchive from '../data/evidence/hh-cities-snapshot.json';
@@ -20,7 +20,7 @@ export type TrendRow={
 type HhMetric='hhindex'|'averageCompensation';
 type HhId='hhIndex'|'offeredMedian';
 type HhPair={city:CityKey;id:HhId;metric:HhMetric;previous:number;current:number};
-const areaIds={spb:'2',krd:'53'} as const;
+
 const allowedMetrics:Record<HhId,HhMetric>={hhIndex:'hhindex',offeredMedian:'averageCompensation'};
 
 /** Verify the excerpt against exact saved publisher cells; never fetch current data. */
@@ -33,14 +33,14 @@ export function verifyAdditionalHhTrends():HhPair[]{
     || hhExcerpt.records.length!==4) throw new Error('Additional HH trend provenance does not match the saved archive.');
   const seen=new Set<string>();
   return hhExcerpt.records.map(record=>{
-    if(record.cityKey!=='spb'&&record.cityKey!=='krd') throw new Error('Unknown city in additional HH trends.');
+    if(!isCity(record.cityKey)) throw new Error('Unknown city in additional HH trends.');
     const city=record.cityKey;
     if(record.id!=='hhIndex'&&record.id!=='offeredMedian') throw new Error('Unknown HH trend indicator.');
     const id=record.id,metric=allowedMetrics[id],key=`${city}/${id}`;
-    if(seen.has(key)||record.areaId!==areaIds[city]||record.metric!==metric||record.monthIndex!==8)
+    if(seen.has(key)||record.areaId!==cities[city].hhAreaId||record.metric!==metric||record.monthIndex!==8)
       throw new Error(`Additional HH trend selection mismatch: ${key}`);
     seen.add(key);
-    const area=hhArchive.cities[areaIds[city]];
+    const area=hhArchive.cities[record.areaId as keyof typeof hhArchive.cities];
     if(area.area.id!==record.areaId||area.area.name!==cities[city].name)
       throw new Error(`Additional HH trend geography mismatch: ${key}`);
     const series=area.metrics[metric];
@@ -65,14 +65,6 @@ const signed=(value:number,decimals=0)=>`${value>0?'+':''}${money(value,decimals
 
 export function additionalTrends(city:CityKey):{rows:TrendRow[];summary:string}{
   const rows:TrendRow[]=[];
-  const salary=averageObservation(city,'salary');
-  if(city==='spb'&&salary?.change!=null&&salary.basis==='gross'&&salary.aggregation==='mean') rows.push({
-    id:'salary',label:'Средняя начисленная зарплата',valueText:`${money(salary.value)} ₽/мес`,
-    changeText:`${signed(salary.change,1)}% · ${salary.changeLabel?.toLocaleLowerCase('ru-RU')??'к сопоставимому периоду источника'}`,
-    period:salary.period,geo:salary.geo,source:salary.source,url:salary.url,
-    limitation:'Номинальная средняя зарплата работников организаций до удержания налога. Рост не равен увеличению покупательной способности или медианного дохода.',
-  });
-
   for(const pair of hhPairs.filter(row=>row.city===city)){
     const index=pair.id==='hhIndex';
     const formatted=(n:number)=>money(n,index?1:0);
@@ -97,21 +89,22 @@ export function additionalTrends(city:CityKey):{rows:TrendRow[];summary:string}{
     limitation:'Средняя ставка в объявлениях о долгосрочной аренде без элитного сегмента. Это не медиана и не цена договора; изменение опубликовано источником.',
   });
 
-  const population=findExtendedFact(city,city==='spb'?'populationChange':'populationCityChange');
-  if(population?.value!=null&&population.geoLevel===(city==='spb'?'federal_subject':'city')) rows.push({
-    id:population.id,label:city==='spb'?'Изменение численности населения':'Изменение опубликованной оценки населения',
+  const population=findExtendedFact(city,'populationChange')??findExtendedFact(city,'populationCityChange');
+  const direct=population?.id==='populationChange';
+  if(population?.value!=null&&['city','federal_subject'].includes(population.geoLevel)) rows.push({
+    id:population.id,label:direct?'Изменение численности населения':'Изменение опубликованной оценки населения',
     valueText:`${signed(population.value)} человек`,
-    changeText:city==='spb'?'Официальное изменение за 2024 год':'Разность оценок на 1 января 2024 и 2025',
+    changeText:direct?'Официальное изменение за 2024 год':'Разность оценок на 1 января 2024 и 2025',
     period:population.period,geo:population.geo,source:population.source,url:population.url,
-    limitation:city==='spb'
-      ?'Вся административная территория Санкт-Петербурга. Рост численности сам по себе не измеряет благосостояние жителей.'
-      :'Только город Краснодар без подчинённых сельских населённых пунктов. Расчётная разность опубликованных оценок; уточнения и возможные изменения границ не отделены от изменения численности. Это не миграционный или естественный прирост.',
+    limitation:direct
+      ?'Рост численности сам по себе не измеряет благосостояние жителей.'
+      :'Расчётная разность опубликованных оценок; уточнения и возможные изменения границ не отделены от изменения численности. Это не миграционный или естественный прирост.',
   });
 
   const summaryParts:string[]=[];
   if(population?.value!=null&&rows.some(row=>row.id===population.id)){
     const direction=population.value>0?'увеличилась':population.value<0?'снизилась':'не изменилась';
-    summaryParts.push(city==='spb'
+    summaryParts.push(direct
       ?`Численность населения ${direction} за 2024 год.`
       :`Опубликованная оценка населения города ${direction} между 1 января 2024 и 2025 года.`);
   }

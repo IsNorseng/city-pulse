@@ -1,0 +1,20 @@
+{
+  "spb": {
+    "name": "Санкт-Петербург",
+    "locative": "Петербурге",
+    "edition": "Ж / СПБ / 002",
+    "titleLines": ["Санкт-", "Петербург"],
+    "photoPosition": "50% 48%",
+    "hhAreaId": "2",
+    "region": "Санкт-Петербург"
+  },
+  "krd": {
+    "name": "Краснодар",
+    "locative": "Краснодаре",
+    "edition": "Ж / КРД / 002",
+    "titleLines": ["Краснодар"],
+    "photoPosition": "50% 48%",
+    "hhAreaId": "53",
+    "region": "Краснодарский край"
+  }
+}

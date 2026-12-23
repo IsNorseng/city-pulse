@@ -1,62 +1,54 @@
-"use client";
-import {useState} from 'react';
-import {Tabs,TabsList,TabsTrigger} from '@/components/ui/tabs';
-import {Table,TableHeader,TableBody,TableRow,TableHead,TableCell} from '@/components/ui/table';
-import {money,type CityKey} from '@/lib/pulse-data';
+import {ArrowRight} from 'lucide-react';
+import {money} from '@/lib/pulse-data';
 import {observation} from '@/lib/real-data';
+import {cityPhoto} from '@/lib/city-portraits';
 import {ObservationCard,RecordMeta} from './pulse-records';
+import {IncomeControls, RoomPicker, signedMoney, useScenario, type Scenario} from './budget-controls';
 
-export function HousingSection({city,net,onBudget}:{city:CityKey;period?:string;net:number|null;onBudget:()=>void}) {
-  const [market,setMarket]=useState('rent');
-  const [room,setRoom]=useState('1');
-  const availableRooms=market==='rent'?['1','2']:['1'];
-  const data=observation(city,market==='rent'?'rent'+room:'sale1');
-  const rent=observation(city,'rent1'),sqm=observation(city,'sqm'),sale=observation(city,'sale1');
-  const scope=market==='rent'
-    ? 'Средняя ставка в объявлениях о долгосрочной аренде. Элитные квартиры не учитываются.'
-    : 'Средняя стоимость однокомнатной квартиры на вторичном рынке по расчёту ЦИАН. Источник не уточняет, взята ли цена из объявлений или состоявшихся продаж.';
-
+export function HousingSection({scenario,onBudget}:{scenario:Scenario;onBudget:()=>void}) {
+  const {city, draft, update} = scenario;
+  const {offer, market, result} = useScenario(scenario);
+  const photo = cityPhoto(city,'housingPhotos');
+  const sqm = observation(city,'sqm'), sale = observation(city,'sale1');
+  const apply = () => {
+    update({custom:{...draft.custom,rent:undefined}});
+    onBudget();
+  };
   return <>
-    <div className="section-kpis">
-      <ObservationCard data={rent} label="Средняя аренда однокомнатной"/>
-      <ObservationCard data={sqm} label="Средняя цена квадратного метра"/>
-      <ObservationCard data={sale} label="Средняя стоимость однокомнатной"/>
+    <div className="housing-lead">
+      <section className="panel">
+        <div className="section-heading">
+          <h2>Аренда</h2>
+          <RoomPicker value={draft.rooms} onChange={rooms=>update({rooms})}/>
+        </div>
+        {offer ? <>
+          <p className="hero-number">{money(offer.value)}<span>{offer.unit}</span></p>
+          <p className="section-copy">{offer.scope}</p>
+          <RecordMeta data={offer}/>
+          <IncomeControls scenario={scenario}/>
+          <div aria-live="polite">
+            {market && <>
+              <div className="stat-line"><span>Доля дохода на аренду</span><strong>{money(market.share,1)}%</strong></div>
+              <div className="stat-line"><span>После аренды</span><strong>{signedMoney(market.afterRent)}</strong></div>
+            </>}
+          </div>
+          {draft.custom.rent !== undefined && <p className="fine">В бюджете есть своя сумма аренды. Кнопка ниже заменит её средней ценой.</p>}
+          <button className="editorial-action" onClick={apply}>Взять эту аренду в бюджет <ArrowRight size={17}/></button>
+        </> : <p>Для выбранной квартиры пока нет проверенных данных.</p>}
+      </section>
+      {photo && <figure><img src={photo.src} alt={photo.alt}/><figcaption>
+        <a href="media-credits.html" target="_blank" rel="noreferrer">{photo.author} · {photo.capturedAt.slice(0,4)}</a>
+      </figcaption></figure>}
     </div>
-    <section className="panel">
-      <div className="section-heading">
-        <div><p className="eyebrow">ПО ДАННЫМ ЦИАН</p><h2>Аренда и покупка квартиры</h2></div>
-        <Tabs value={market} onValueChange={value=>{setMarket(value);setRoom('1');}}>
-          <TabsList className="mode-tabs"><TabsTrigger value="rent">Аренда</TabsTrigger><TabsTrigger value="sale">Покупка</TabsTrigger></TabsList>
-        </Tabs>
-      </div>
-      <div className="chart-toolbar">
-        {market==='rent'
-          ? <div className="room-picker"><span>Комнат</span><Tabs value={room} onValueChange={setRoom}><TabsList className="period-tabs">{availableRooms.map(value=><TabsTrigger key={value} value={value}>{value}</TabsTrigger>)}</TabsList></Tabs></div>
-          : <span className="panel-tag">Однокомнатная · вторичный рынок</span>}
-        <span className="panel-tag">{market==='rent'?'Средняя аренда в объявлениях':'Средняя стоимость по расчёту ЦИАН'}</span>
-      </div>
-      {data&&<>
-        <div className="hero-number">{money(data.value)}<span>{data.unit}</span></div>
-        <p className="section-copy">{scope}</p>
-        <RecordMeta data={data}/>
-      </>}
-      <Table className="metrics-table">
-        <TableHeader><TableRow><TableHead>Квартира</TableHead><TableHead>{market==='rent'?'Средняя аренда, ₽/месяц':'Средняя стоимость, ₽'}</TableHead><TableHead>Период</TableHead></TableRow></TableHeader>
-        <TableBody>{availableRooms.map(value=>{
-          const row=observation(city,market==='rent'?'rent'+value:'sale1');
-          return row&&<TableRow key={value}><TableCell>{value==='1'?'Однокомнатная':'Двухкомнатная'}</TableCell><TableCell>{money(row.value)}</TableCell><TableCell>{row.period}</TableCell></TableRow>;
-        })}</TableBody>
-      </Table>
-      <p className="model-note">Это средние значения, а не медианы. Число объявлений в городских выборках источник не сообщает.</p>
-    </section>
-    <section className="panel">
-      <h2>Сравните цены со своим доходом</h2>
-      <p className="section-copy">Расчёт использует ваш доход после налога из вкладки «Расходы» и опубликованные средние цены.</p>
-      <button className="outline-button" onClick={onBudget}>{net?'Изменить свой доход':'Указать свой доход'}</button>
-      <div className="stat-line"><span>Доля дохода на аренду однокомнатной</span><strong>{net&&rent?money(rent.value/net*100,1)+'%':'Доход не указан'}</strong></div>
-      <div className="stat-line"><span>Стоимость однокомнатной / годовой доход</span><strong>{net&&sale?money(sale.value/(net*12),1)+' ×':'Доход не указан'}</strong></div>
-      <div className="stat-line"><span>Квадратных метров на сумму годового дохода</span><strong>{net&&sqm?money(net*12/sqm.value,1)+' м²':'Доход не указан'}</strong></div>
-      <p className="model-note">Аренда и цена м² — сентябрь 2026, стоимость квартиры — январь 2026. Это разные срезы, а не текущие цены. Расчёт не показывает срок накопления: расходы на жизнь, ипотека, расходы на покупку и изменение цен не учтены.</p>
-    </section>
+    {(sqm || sale) && <details className="fold">
+      <summary><span>Покупка квартиры</span><span>Вторичный рынок</span><span>+</span></summary>
+      <div className="purchase">{sale && <ObservationCard data={sale} label="Однокомнатная квартира"/>}
+        {sqm && <ObservationCard data={sqm} label="Средняя цена квадратного метра"/>}</div>
+      {result.net ? <>
+        {sale && <div className="stat-line"><span>Цена однокомнатной / годовой доход</span><strong>{money(sale.value/(result.net*12),1)} ×</strong></div>}
+        {sqm && <div className="stat-line"><span>На сумму годового дохода</span><strong>{money(result.net*12/sqm.value,1)} м²</strong></div>}
+      </> : <p>Чтобы сопоставить цены с годовым доходом, укажите заработок выше.</p>}
+      <p className="model-note">Годовой доход равен двенадцати месячным доходам на руки. Расходы и ипотека не учтены. Периоды цен могут отличаться.</p>
+    </details>}
   </>;
 }
