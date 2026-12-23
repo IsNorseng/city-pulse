@@ -1,11 +1,40 @@
-import fs from 'node:fs';import path from 'node:path';import {build} from 'vite';import react from '@vitejs/plugin-react';
+import fs from 'node:fs';
+import path from 'node:path';
+import {build} from 'vite';
+import react from '@vitejs/plugin-react';
 import {writeLocalGuide} from './scripts/build-local-guide.mjs';
-const root=process.cwd(),out=process.env.PULSE_OUTPUT_DIR?path.resolve(process.env.PULSE_OUTPUT_DIR):path.join(root,'local-output'),local=path.join(root,'.build/offline');fs.mkdirSync(out,{recursive:true});
-await import('./scripts/build-methodology.mjs');
-for(const name of ['methodology.html','verified-data.csv','sector-wages.json','media-credits.html','fonts-prata-license.txt','fonts-manrope-license.txt','additional-context.html','additional-data.json'])fs.copyFileSync(path.join(root,'docs',name),path.join(out,name));
-for(const name of ['methodology.html','media-credits.html','additional-context.html'])fs.writeFileSync(path.join(out,name),fs.readFileSync(path.join(root,'docs',name),'utf8').replaceAll('href="index.html"','href="Житие.html"'));
-await build({configFile:false,root,plugins:[react()],resolve:{alias:{'@':root}},define:{'process.env.NODE_ENV':'"production"'},build:{outDir:local,emptyOutDir:true,lib:{entry:path.join(root,'local-entry.tsx'),name:'Zhitie',formats:['iife'],fileName:'zhitie'},cssCodeSplit:false,minify:true}});
-function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):path.join(dir,e.name));}
-const files=walk(local),css=files.filter(f=>f.endsWith('.css')).map(f=>fs.readFileSync(f,'utf8')).join('\n'),js=files.filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(f,'utf8')).join('\n');if(!css||!js)throw new Error('Bundle incomplete');
-const html='<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Житие — документальные портреты городов</title><link rel="icon" href="data:image/svg+xml,'+encodeURIComponent(fs.readFileSync('public/favicon.svg','utf8'))+'"><style>'+css+'</style></head><body><div id="app"></div><script>'+js.replaceAll('</script','<\\/script')+'</script></body></html>\n';
-fs.writeFileSync(path.join(out,'Житие.html'),html);fs.writeFileSync(path.join(root,'public','local.html'),html);fs.mkdirSync(path.join(root,'docs'),{recursive:true});fs.writeFileSync(path.join(root,'docs','index.html'),html);fs.writeFileSync(path.join(root,'docs','.nojekyll'),'');fs.writeFileSync(path.join(out,'Как пользоваться.md'),fs.readFileSync('README.md','utf8'));writeLocalGuide(out);console.log(JSON.stringify({html:path.join(out,'Житие.html'),bytes:Buffer.byteLength(html)}));
+import {referenceFiles, observationCount} from './scripts/build-methodology.mjs';
+
+const root=process.cwd();
+const out=path.resolve(process.env.PULSE_OUTPUT_DIR || 'local-output');
+const local=path.join(root,'.build/offline');
+fs.mkdirSync(out,{recursive:true});
+for (const name of referenceFiles) {
+  const source=path.join(root,'public',name);
+  const target=path.join(out,name);
+  if (name.endsWith('.html')) {
+    const html=fs.readFileSync(source,'utf8').replaceAll('href="index.html"','href="Житие.html"');
+    fs.writeFileSync(target,html);
+  } else fs.copyFileSync(source,target);
+}
+
+await build({
+  configFile:false, publicDir:false, root, plugins:[react()],
+  resolve:{alias:{'@':root}},
+  define:{'process.env.NODE_ENV':'"production"'},
+  build:{
+    outDir:local, emptyOutDir:true,
+    lib:{entry:path.join(root,'local-entry.tsx'),name:'Zhitie',formats:['iife'],fileName:'zhitie'},
+    cssCodeSplit:false, minify:true,
+  },
+});
+const files=fs.readdirSync(local,{recursive:true});
+const bundle=extension=>files.filter(f=>f.endsWith(extension))
+  .map(f=>fs.readFileSync(path.join(local,f),'utf8')).join('\n');
+const css=bundle('.css'), js=bundle('.js');
+if (!css || !js) throw new Error('Bundle incomplete');
+const favicon=encodeURIComponent(fs.readFileSync('public/favicon.svg','utf8'));
+const html=`<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Житие — документальные портреты городов</title><link rel="icon" href="data:image/svg+xml,${favicon}"><style>${css}</style></head><body><div id="app"></div><script>${js.replaceAll('</script','<\\/script')}</script></body></html>\n`;
+fs.writeFileSync(path.join(out,'Житие.html'),html);
+writeLocalGuide(out,observationCount,referenceFiles.includes('real-wages.json'));
+console.log(JSON.stringify({html:path.join(out,'Житие.html'),bytes:Buffer.byteLength(html)}));

@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFileSync} from 'node:fs';
+import {emptyDraft, calculateBudget, purchasingPower, comparableRent, netSalary} from '../lib/budget.ts';
+import {verifyMarket} from './verify-market.mjs';
+
+const read = file => JSON.parse(readFileSync(new URL('../data/' + file + '.json', import.meta.url)));
+const offers = read('verified-observations').observations;
+const get = (key,rooms) => offers.find(row=>row.cityKey===key && row.id==='rent'+rooms);
+const complete = {income:90000, utilities:0, food:10000, transport:2000, connection:0};
+const draft = patch => ({...emptyDraft(),custom:{...complete,...patch}});
+
+test('the same net income is compared against the same apartment type',()=>{
+  for(const [rooms,spbLeft,krdLeft] of [[1,44400,63700],[2,22800,47600]]){
+    const a = get('spb',rooms), b = get('krd',rooms);
+    assert(comparableRent(a,b));
+    for (const [price,expected] of [[a,spbLeft],[b,krdLeft]]) {
+      const result = calculateBudget(draft(),price.value);
+      assert.equal(purchasingPower(result.net,result.rent).afterRent,expected);
+      assert.equal(result.left,expected-12000);
+    }
+  }
+  assert.equal(purchasingPower(90000,67200).share.toFixed(1),'74.7');
+});
+
+test('incompatible market offers cannot be compared',()=>{
+  const a=get('spb',1),b=get('krd',1);
+  for(const override of [{unit:'₽'},{priceBasis:'deal'},{periodKey:'2025-09'},{aggregation:'median'},
+    {geoLevel:'region'},{url:'other'},{value:0},{rooms:2},{segment:'luxury'}]){
+    assert(!comparableRent(a,{...b,...override}));
+  }
+  assert(!comparableRent(a));
+});
+
+test('a personal rent survives changes of offer and an empty field stays empty',()=>{
+  for(const rent of [0,26000,95000]){
+    assert.equal(calculateBudget(draft({rent}),67200).left,78000-rent);
+  }
+  assert.equal(calculateBudget(draft({rent:null}),67200).left,null);
+  assert.equal(calculateBudget(draft({food:null}),67200).left,null);
+  assert.equal(calculateBudget(draft({income:0}),67200).left,null);
+  assert.equal(calculateBudget(draft({transport:-1}),67200).left,null);
+  assert.equal(calculateBudget(draft({food:1e10}),67200).left,null);
+  assert.equal(calculateBudget(emptyDraft()).costs,null);
+});
+
+test('gross pay uses annual progressive bands, net pay is untouched',()=>{
+  assert.equal(netSalary(123341),107306.67);
+  assert.equal(netSalary(200000),174000);
+  assert.equal(netSalary(250000),216500);
+  assert.equal(netSalary(500000),426500);
+  assert.equal(calculateBudget({...draft({income:123341}),basis:'gross'},45600).net,107306.67);
+  assert.equal(calculateBudget(draft({income:123341}),45600).net,123341);
+});
+
+test('purchasing power does not infer a basket or hide negative balances',()=>{
+  assert.equal(purchasingPower(90000,45600,8563.4).baskets.toFixed(1),'5.2');
+  assert.equal(purchasingPower(90000,26300).baskets,null);
+  assert.equal(purchasingPower(10000,26300,8563.4).baskets,null);
+  assert.equal(purchasingPower(0,26300),null);
+  assert.equal(purchasingPower(123456,null),null);
+});
+
+test('unobserved cities do not inherit the publication or invalidate existing extracts',()=>{
+  const cities={...read('cities'), test:{name:'Тестовый город'}};
+  assert.deepEqual(verifyMarket({cities}),{areas:52,wages:21});
+  const hh = read('hh-areas');
+  hh.cities.spb.areas[0].value += 0.1;
+  assert.throws(()=>verifyMarket({hh}));
+  const wages = read('real-wages');
+  wages.find(row=>row.cityKey==='krd').geoLevel='city';
+  assert.throws(()=>verifyMarket({wages}));
+});

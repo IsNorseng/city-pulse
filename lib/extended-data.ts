@@ -1,4 +1,4 @@
-import type {CityKey} from './pulse-data';
+import {forCities, type CityKey} from './pulse-data';
 import dataset from '../data/verified-city-profile.json';
 
 export type ExtendedSection = 'wages' | 'vacancies' | 'unemployment' | 'demography';
@@ -32,10 +32,7 @@ export type ExtendedFact = {
 
 export const profileCheckedAt = dataset.checkedAt;
 export const extendedFacts = dataset.facts as ExtendedFact[];
-export const extendedFactsByCity: Record<CityKey, ExtendedFact[]> = {
-  spb: extendedFacts.filter(fact => fact.cityKey === 'spb'),
-  krd: extendedFacts.filter(fact => fact.cityKey === 'krd'),
-};
+export const extendedFactsByCity = forCities(city => extendedFacts.filter(row => row.cityKey === city));
 
 export function hasConfirmedValue(fact: ExtendedFact): boolean {
   const hasInterval = fact.interval !== null

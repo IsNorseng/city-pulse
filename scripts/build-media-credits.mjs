@@ -18,7 +18,7 @@ function verifiedAsset(record) {
   return bytes;
 }
 
-const cityNames = {spb:'Санкт-Петербург',krd:'Краснодар'};
+const cities = JSON.parse(fs.readFileSync(path.join(root, 'data/cities.json'), 'utf8'));
 const photos = [...Object.entries(media.photos).map(([city,photo])=>({...photo,city,id:city,role:'Обложка',buffer:verifiedAsset(photo)})),...Object.entries(media.chapterPhotos??{}).map(([city,photo])=>({...photo,city,id:city+'-life',role:'Фотографии глав',buffer:verifiedAsset(photo)})),...Object.entries(media.housingPhotos??{}).map(([city,photo])=>({...photo,city,id:city+'-housing',role:'Глава о жилье',buffer:verifiedAsset(photo)}))];
 const fonts = media.fonts.map(font => ({
   ...font,
@@ -27,11 +27,14 @@ const fonts = media.fonts.map(font => ({
   licenseDownload:'fonts-' + font.family.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-license.txt',
 }));
 
-const fontFaces = fonts.map(font => `@font-face{font-family:'${esc(font.family)}';src:url(data:font/ttf;base64,${font.buffer.toString('base64')}) format('truetype');font-style:normal;font-weight:${font.family === 'Manrope' ? '200 800' : '400'};font-display:swap}`).join('\n');
+// Standalone copies embed verified bytes. Pages reuses the application's hashed files.
+export function writeMediaCredits(directory, urlFor = asset =>
+  `data:${asset.family ? 'font/ttf' : 'image/jpeg'};base64,${asset.buffer.toString('base64')}`) {
+const fontFaces = fonts.map(font => `@font-face{font-family:'${esc(font.family)}';src:url(${urlFor(font)}) format('truetype');font-style:normal;font-weight:${font.family === 'Manrope' ? '200 800' : '400'};font-display:swap}`).join('\n');
 const photoCards = photos.map(photo => `<article class="photo-card" id="photo-${esc(photo.id)}">
-  <img src="data:image/jpeg;base64,${photo.buffer.toString('base64')}" alt="${esc(photo.alt)}">
+  <img loading="lazy" src="${esc(urlFor(photo))}" alt="${esc(photo.alt)}">
   <div class="card-body">
-    <p class="eyebrow">${esc(cityNames[photo.city])} · ${esc(photo.role)}</p>
+    <p class="eyebrow">${esc(cities[photo.city].name)} · ${esc(photo.role)}</p>
     <h3>${esc(photo.title)}</h3>
     <p class="author">Фото: ${esc(photo.author)}</p>
     <dl>
@@ -123,7 +126,7 @@ const html = `<!doctype html>
   <a href="index.html">← Вернуться к «Житию»</a>
   <p class="eyebrow" style="margin-top:28px">Облик проекта</p>
   <h1>Фотографии и шрифты</h1>
-  <p class="intro">Авторы, первоисточники и условия использования материалов в «Житии». Фотографии и шрифты сохранены локально; эта страница и полные тексты лицензий шрифтов читаются без интернета.</p>
+  <p class="intro">Авторы, первоисточники и условия использования материалов в «Житии». Фотографии и шрифты входят в выпуск. В автономной версии эту страницу и полные тексты лицензий шрифтов можно читать без интернета.</p>
   <div class="note"><strong>Архивные фотографии.</strong> Год съёмки указан у каждого снимка. Фотографии иллюстрируют город и не подтверждают текущие условия работы, расходы или состояние улиц. Материалы обложек получены ${esc(humanDate(media.retrievedAt))}, фотографии городской жизни — ${esc(humanDate(media.chapterPhotosCheckedAt??media.retrievedAt))}, материалы главы о жилье — ${esc(humanDate(media.housingPhotosCheckedAt??media.retrievedAt))}.</div>
   <nav aria-label="Разделы страницы"><a href="#photos">Фотографии</a><a href="#fonts">Шрифты и лицензии</a></nav>
   <section id="photos"><h2>Города в кадре</h2><div class="photo-grid">${photoCards}</div></section>
@@ -131,12 +134,10 @@ const html = `<!doctype html>
   <footer><p>Контрольные суммы и размеры сверены по локальным файлам при сборке этой страницы. Внешние ссылки ведут к первоисточникам и текстам лицензий; для их открытия нужно соединение с интернетом.</p><a href="index.html">Вернуться к «Житию»</a></footer>
 </main></body></html>\n`;
 
-for (const folder of ['docs', 'public']) {
-  const directory = path.join(root, folder);
   fs.mkdirSync(directory, {recursive:true});
   fs.writeFileSync(path.join(directory, 'media-credits.html'), html);
   for (const font of fonts) {
     fs.copyFileSync(path.join(root, font.licenseFile), path.join(directory, font.licenseDownload));
   }
+  console.log(JSON.stringify({page:'media-credits.html',photos:photos.length,fonts:fonts.length,verifiedLocalAssets:photos.length+fonts.length,bytes:Buffer.byteLength(html)}));
 }
-console.log(JSON.stringify({page:'media-credits.html',photos:photos.length,fonts:fonts.length,verifiedLocalAssets:photos.length+fonts.length,bytes:Buffer.byteLength(html)}));

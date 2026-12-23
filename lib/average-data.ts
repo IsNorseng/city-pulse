@@ -1,4 +1,4 @@
-import type {CityKey} from './pulse-data';
+import {forCities, type CityKey} from './pulse-data';
 import dataset from '../data/verified-averages.json';
 
 export type AverageMetricId = 'salary'|'income'|'consumerExpenses'|'foodMinimum';
@@ -28,10 +28,7 @@ export type AverageObservation = {
 };
 
 const rows = dataset.observations as AverageObservation[];
-export const averageObservations: Record<CityKey,AverageObservation[]> = {
-  spb: rows.filter(row=>row.cityKey==='spb'),
-  krd: rows.filter(row=>row.cityKey==='krd'),
-};
+export const averageObservations = forCities(city => rows.filter(row => row.cityKey === city));
 export function averageObservation(city:CityKey,id:AverageMetricId) {
   return averageObservations[city].find(row=>row.id===id);
 }

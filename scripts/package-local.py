@@ -12,10 +12,12 @@ parser.add_argument("--output", type=Path, default=root.parent / "Житие —
 args = parser.parse_args()
 names = (
     "Начните здесь.html", "Житие.html", "methodology.html", "verified-data.csv",
-    "sector-wages.json", "Прочитайте меня.txt", "media-credits.html",
+    "sector-wages.json", "hh-areas.json", "Прочитайте меня.txt", "media-credits.html",
     "fonts-prata-license.txt", "fonts-manrope-license.txt",
     "additional-context.html", "additional-data.json",
 )
+if (args.source / "real-wages.json").exists():
+    names += ("real-wages.json",)
 payloads = {name: (args.source / name).read_bytes() for name in names}
 checksums = "\n".join(
     f"{hashlib.sha256(content).hexdigest()}  {name}" for name, content in payloads.items()

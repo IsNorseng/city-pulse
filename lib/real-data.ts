@@ -1,8 +1,8 @@
-import type {CityKey} from './pulse-data';
+import {forCities, type CityKey} from './pulse-data';
 import dataset from '../data/verified-observations.json';
 
 export type Observation = {
-  cityKey: CityKey; city: string; id: string; label: string;
+  rooms:number|null; segment:string; cityKey: CityKey; city: string; id: string; label: string;
   value: number; unit: string; period: string; periodKey: string;
   geo: string; geoLevel: 'city'|'federal_subject'|'region_proxy';
   source: string; url: string; published: string; dateChecked: string;
@@ -13,10 +13,7 @@ export type Observation = {
 };
 
 const rows = dataset.observations as Observation[];
-export const observations: Record<CityKey,Observation[]> = {
-  spb: rows.filter(row => row.cityKey === 'spb'),
-  krd: rows.filter(row => row.cityKey === 'krd'),
-};
+export const observations = forCities(city => rows.filter(row => row.cityKey === city));
 export function observation(city: CityKey, id: string) {
   return observations[city].find(row => row.id === id);
 }
