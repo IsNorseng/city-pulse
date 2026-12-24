@@ -1,13 +1,14 @@
 "use client";
 import {useId,useState} from 'react';
 import type {CityKey} from '@/lib/pulse-data';
+import supplements from '@/data/city-supplements.json';
 import context from '@/data/mtl-context.json';
 import dataset from '@/data/demography-age-sex.json';
 
 type AgeBin={age:string;total:number;male:number;female:number;locator:string};
 type AgeTable={cityKey:CityKey;geo:string;geoLevel:'city'|'settlement'|'municipal'|'federal_subject';period:string;source:string;url:string;published:string|null;dateChecked:string;total:number;male:number;female:number;bins:AgeBin[];scope:string};
 type DisplayUnit='people'|'percent';
-const tables= [...dataset.tables,context.pyramid] as AgeTable[];
+const tables= [...dataset.tables,context.pyramid,...Object.values(supplements).flatMap(row=>"pyramid" in row?[row.pyramid]:[])] as AgeTable[];
 const count=new Intl.NumberFormat('ru-RU');
 const percent=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
 const day=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'});

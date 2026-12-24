@@ -26,3 +26,7 @@ public/ppp.json
 public/mtl-context.json
 public/mtl-pay.json
 public/overview.html
+
+public/city-supplements.json
+public/msk-sector-wages.json
+public/kgd-sector-wages.json

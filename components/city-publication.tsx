@@ -2,6 +2,7 @@ import type {CSSProperties,ReactNode} from 'react';
 import {ArrowUpRight, BriefcaseBusiness, Building2, House, Info, Plus, Wallet} from 'lucide-react';
 import {TabsList,TabsTrigger} from '@/components/ui/tabs';
 import {cities,cityKeys,money,type CityKey} from '@/lib/pulse-data';
+import {supplementFor} from '@/lib/supplements';
 import context from '@/data/mtl-context.json';
 import {pppRate,pppYear} from '@/lib/ppp';
 import {AgeSexPyramid} from './pulse-demography';
@@ -29,7 +30,7 @@ type Navigation = {onNavigate:(view:View)=>void};
 export function CityPublicationShell({city,onCityChange,view,onNavigate,children}: Navigation & {
   city: CityKey; view:View; onCityChange:(key:CityKey)=>void; children:ReactNode;
 }) {
-  return <div className="city-publication" style={{'--city-y':cities[city].artRow*50+'%'} as CSSProperties}>
+  return <div className="city-publication" data-art={cities[city].artSet} style={{'--city-y':cities[city].artRow*(cities[city].artSet==='rivers'?100:50)+'%'} as CSSProperties}>
     <a href="#publication-content" className="publication-skip">Перейти к содержанию</a>
     <header className="publication-rail">
       <div className="publication-identity">
@@ -104,7 +105,7 @@ function MainFacts({scenario}: {scenario: Scenario}) {
       <strong>Рубли по ППС</strong>
       <span>1 CAD ≈ {money(pppRate,2)} ₽ по средним ценам двух стран за {pppYear} год.</span>
       <a href="methodology.html#ppp" target="_blank" rel="noreferrer">Методика <ArrowUpRight aria-hidden="true" size={13}/></a>
-      <a href="overview.html" target="_blank" rel="noreferrer">Зарплаты трёх городов <ArrowUpRight aria-hidden="true" size={13}/></a>
+      <a href="overview.html" target="_blank" rel="noreferrer">Сравнить зарплаты <ArrowUpRight aria-hidden="true" size={13}/></a>
     </p>
   </section>;
 }
@@ -118,7 +119,7 @@ function Chapter({city,kind,onNavigate}: Navigation & {city:CityKey;kind:'work'|
     <span><small>{work ? '01 / Работа' : '02 / Жильё'}</small>
       <strong>{work?'Зарплаты и конкуренция':canadian?'Аренда жилья':'Аренда и покупка'}</strong>
       <span>{work && market ? formatExtendedNumber(market.overall,1)+' резюме на вакансию · hh.ru · '+hh.period.toLowerCase() :
-        work ? 'Ставки по профессиям и вакансии' : 'Цены и доля вашего дохода'}</span>
+        work ? (canadian?'Ставки по профессиям и вакансии':'Зарплаты по отраслям и hh.индекс области') : 'Цены и доля вашего дохода'}</span>
     </span>
     <ArrowUpRight aria-hidden="true" size={20}/>
   </button>;
@@ -126,8 +127,8 @@ function Chapter({city,kind,onNavigate}: Navigation & {city:CityKey;kind:'work'|
 
 export function CityPortraitOverview({scenario,onNavigate}: Navigation & {scenario: Scenario}) {
   const {city} = scenario;
-  const pop = context.population;
-  const population = city === 'mtl' ? pop : findExtendedFact(city,'population');
+  const pop = city === 'mtl' ? context.population : supplementFor(city)?.population;
+  const population = pop ?? findExtendedFact(city,'population');
   return <>
     <CityCover city={city}/>
     <MainFacts scenario={scenario}/>
@@ -140,9 +141,15 @@ export function CityPortraitOverview({scenario,onNavigate}: Navigation & {scenar
       {population?.value!=null && <details className="fold" key={'population-'+city}>
         <summary><span>Население и демография</span>
           <span>{money(population.value)} человек · {population.period.toLowerCase()}</span><Plus aria-hidden="true"/></summary>
-        {city === 'mtl' ? <>
-          <p className="section-copy">{pop.geo} · {pop.previousPeriod.toLowerCase()} — {money(pop.previous)} жителей.
-            За год изменение составило {pop.change>0?'+':''}{money(pop.change)} человек. {pop.scope} <a href={pop.url} target="_blank" rel="noreferrer">{pop.source}</a></p>
+        {pop ? <>
+          <div className="panel population-summary">
+            <p className="eyebrow">{pop.geo}</p>
+            <h2>{pop.change>0?'+':''}{money(pop.change)} чел. за год</h2>
+            <p className="section-copy">{pop.previousPeriod} — {money(pop.previous)} жителей. {pop.period} — {money(pop.value)}. {pop.scope}</p>
+            <p className="fine"><a href={pop.url} target="_blank" rel="noreferrer">{pop.source}</a>
+              {'previousUrl' in pop && pop.previousUrl !== pop.url && <> · <a href={pop.previousUrl} target="_blank" rel="noreferrer">Предыдущий год</a></>}
+            </p>
+          </div>
           <AgeSexPyramid city={city}/>
         </> : <PopulationSection city={city}/>}
       </details>}

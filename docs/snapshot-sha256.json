@@ -21,8 +21,16 @@
       "sha256": "3b2b880737be3bda5f03554297b758516876157c88f9e3b3bae8fa1fc96a2c2c"
     },
     {
+      "path": "assets/illustrations/atlas-004.webp",
+      "sha256": "5a1b304ae1f3a522efa6cd32d68de1e091fc4b44c06162799479237886beb259"
+    },
+    {
       "path": "assets/illustrations/atlas.webp",
       "sha256": "340ac6987230f84fc2f02496a8cb70e930d366156dfdcc17b239c3e5fec717e8"
+    },
+    {
+      "path": "assets/illustrations/sketches-004.webp",
+      "sha256": "c5686240f74c1ff0ad1d5a9887b970efa1c31dce60b3f45fc8b7c1c6ed2abeb4"
     },
     {
       "path": "assets/illustrations/sketches.webp",
@@ -66,7 +74,11 @@
     },
     {
       "path": "data/cities.json",
-      "sha256": "9181bc1086948f7053b5b07df5bf7ac65a819db3e1b22e9c83fcbbf8c396607d"
+      "sha256": "e3282b7241af15a68ff141d0708d404de7e566e2f8f68f1a82f3fab805c6e8c4"
+    },
+    {
+      "path": "data/city-supplements.json",
+      "sha256": "b510b37b4581e8948a833512b5ef8da88b109b69dde3295c55b3119140714883"
     },
     {
       "path": "data/demography-age-sex.json",
@@ -90,19 +102,31 @@
     },
     {
       "path": "data/evidence/cian-direct-audit.json",
-      "sha256": "7bec6e69d0210c013ba772bc974a87076f6f53947a4455fb392994675f2f4105"
+      "sha256": "7d8f3274f35013227859067dff8aed38a9dea35f5f9bce2b0dabd888c72be344"
     },
     {
       "path": "data/evidence/city-profile-audit.json",
       "sha256": "81d1580a3f2e82b72d70510d9551546a8c24f1d49cbff7be4ab1bf25f9fb0c52"
     },
     {
+      "path": "data/evidence/city-supplements.json",
+      "sha256": "229571c336cbff2fffa0d2c6e5bbeab064c67240f76b6c529ef9c6414fe608dc"
+    },
+    {
       "path": "data/evidence/hh-cities-snapshot.json",
       "sha256": "5c58d20870c14919d0459fbd67f058dd8d7174b6f3ddfaeb277b098db8a17016"
     },
     {
+      "path": "data/evidence/kgd-sector-wages-source.json",
+      "sha256": "be4c41532f5f34e335cc1364e805541653efef97638a054b947e07703502e8d5"
+    },
+    {
       "path": "data/evidence/market-extract.json",
-      "sha256": "947514a649bd2abaaa027cfcf619f16a3281cc053dff250f49f571e7ce233e52"
+      "sha256": "be8953cc4bebbba21bd17c28f766d433f1220b4841453014ac5ebf230743ef5f"
+    },
+    {
+      "path": "data/evidence/msk-sector-wages-source.json",
+      "sha256": "d3c7b48766811d7535447b5f674ebd32e2a9474ec31b179d7ed364fca46445d8"
     },
     {
       "path": "data/evidence/mtl-extract.json",
@@ -122,7 +146,15 @@
     },
     {
       "path": "data/hh-areas.json",
-      "sha256": "5a909815618d21bea9a700e8fefefa1e9cd4deaaf1cd69f6c967a43f2bb65aed"
+      "sha256": "f87cda99ab1f6d800c2d0b1cdf5a77827b7c9cb7ec4dff11bfc46d0c2f9ea745"
+    },
+    {
+      "path": "data/kgd-sector-wages.json",
+      "sha256": "db50026227843aa15ef238f207895084fc5813df15cfeda0face5efae97e7ebb"
+    },
+    {
+      "path": "data/msk-sector-wages.json",
+      "sha256": "dd0faa53ddbc5bfcd28fc3a4421a96d16b63853abfcd76475e909c617a4ac4aa"
     },
     {
       "path": "data/mtl-context.json",
@@ -142,7 +174,7 @@
     },
     {
       "path": "data/real-wages.json",
-      "sha256": "11dc6bcaba66eb2ab65c735fc4818e6089aff6fe45d7090c4ecf51cb7e97c351"
+      "sha256": "f989e506441eee83128b06b9c75d9e56929a7dd96d1c47a5cf2be4e3abf9130d"
     },
     {
       "path": "data/sector-wages.json",
@@ -158,7 +190,7 @@
     },
     {
       "path": "data/verified-observations.json",
-      "sha256": "c3049eb4df50cdb9f5e7766a39f7bf27082de1e42deafa58cd6c9b497f801afd"
+      "sha256": "1da29720199dc630b44e6538075804a97c7dd42c5eb53fd910a9c02467315dcf"
     },
     {
       "path": "docs/.nojekyll",
@@ -185,6 +217,10 @@
       "sha256": "a20d0184e1a51d814a18c2fd9ca36df45650df92bcb5b1694fac89dbf13dee58"
     },
     {
+      "path": "docs/assets/atlas-004-DeZjrt2x.webp",
+      "sha256": "5a1b304ae1f3a522efa6cd32d68de1e091fc4b44c06162799479237886beb259"
+    },
+    {
       "path": "docs/assets/atlas-5qp8CYSZ.webp",
       "sha256": "340ac6987230f84fc2f02496a8cb70e930d366156dfdcc17b239c3e5fec717e8"
     },
@@ -201,12 +237,12 @@
       "sha256": "f03f180c94b2c7ee5c0e1a02d6d91bf022bb0b4143fae1648660f6e7e0cae573"
     },
     {
-      "path": "docs/assets/index-DVzQXxy0.css",
-      "sha256": "fc201cb5d6de60339c670a2a6ff81b30a5ba288f1fe8da9ab4633961e546fae4"
+      "path": "docs/assets/index-8M1BRAol.js",
+      "sha256": "93b5d92bb5884d137851dc2cacb64b1bc7440ca0bd55cf154b258e46569635d3"
     },
     {
-      "path": "docs/assets/index-DyUU96cb.js",
-      "sha256": "e55c80ea28483be1b94eca83122e1e6766b5b8783b95f12bfe8cc6240dcbc765"
+      "path": "docs/assets/index-CbmCkhvj.css",
+      "sha256": "c9c5c2177126f06be2b7a12eecfa6d5715c17b8b22f8681a11034b1ab707a4c1"
     },
     {
       "path": "docs/assets/manrope-Manrope_wght_-DIRNzeTG.ttf",
@@ -221,12 +257,20 @@
       "sha256": "1b13387cb23dc39bf70e31677c21f6db5cad3377b96f286b6ee444496e5bfea7"
     },
     {
+      "path": "docs/assets/sketches-004-h_VRTKoN.webp",
+      "sha256": "c5686240f74c1ff0ad1d5a9887b970efa1c31dce60b3f45fc8b7c1c6ed2abeb4"
+    },
+    {
       "path": "docs/assets/sketches-9KJz90YZ.webp",
       "sha256": "e8aee1c6a13ecfef092d250677cf5a044aa50d1211ea93c78e7541401d7a8876"
     },
     {
       "path": "docs/assets/vendor-ckgXetA6.js",
       "sha256": "9a6d61bd2e61adc0787d16e910a326c45533caf7dae51321f07ec356625c252b"
+    },
+    {
+      "path": "docs/city-supplements.json",
+      "sha256": "b510b37b4581e8948a833512b5ef8da88b109b69dde3295c55b3119140714883"
     },
     {
       "path": "docs/data-audit.md",
@@ -250,19 +294,27 @@
     },
     {
       "path": "docs/hh-areas.json",
-      "sha256": "5a909815618d21bea9a700e8fefefa1e9cd4deaaf1cd69f6c967a43f2bb65aed"
+      "sha256": "f87cda99ab1f6d800c2d0b1cdf5a77827b7c9cb7ec4dff11bfc46d0c2f9ea745"
     },
     {
       "path": "docs/index.html",
-      "sha256": "4ad778f8c3de0ec46e62b5d1bd55d7ba5b0b270638e34cf87b3f3f8a69b5c2e7"
+      "sha256": "c317b73c85eae0afc85e193c3a49caef7c797bb56fb1f5c0a186daca3d275d46"
+    },
+    {
+      "path": "docs/kgd-sector-wages.json",
+      "sha256": "db50026227843aa15ef238f207895084fc5813df15cfeda0face5efae97e7ebb"
     },
     {
       "path": "docs/media-credits.html",
-      "sha256": "a539d2f557312d549e80a648298a8fa166802663d860b0b458063a0f676d57f2"
+      "sha256": "1a7e716e9644a748138a83f873f84c7d7f247d6434c286e451b0d6cd6567071b"
     },
     {
       "path": "docs/methodology.html",
-      "sha256": "dd28e9abc1ad6b98d59338cb20be815f88c1787048af61e5c1fb680c2c9cc446"
+      "sha256": "dabd7243deecc02a0c9b8f51f3916efd5481046a8757d6acbca0fa27fd9507c1"
+    },
+    {
+      "path": "docs/msk-sector-wages.json",
+      "sha256": "dd0faa53ddbc5bfcd28fc3a4421a96d16b63853abfcd76475e909c617a4ac4aa"
     },
     {
       "path": "docs/mtl-context.json",
@@ -274,7 +326,7 @@
     },
     {
       "path": "docs/overview.html",
-      "sha256": "afc6696fcb61e1330dc039334f3ea639d6fb7f80d71ad44f9fb83ce85b2b1d53"
+      "sha256": "5ff437437b0abc381b94c7f7b86ca72483e135a75c0136086efe37e7542204ab"
     },
     {
       "path": "docs/ppp.json",
@@ -282,7 +334,7 @@
     },
     {
       "path": "docs/real-wages.json",
-      "sha256": "11dc6bcaba66eb2ab65c735fc4818e6089aff6fe45d7090c4ecf51cb7e97c351"
+      "sha256": "f989e506441eee83128b06b9c75d9e56929a7dd96d1c47a5cf2be4e3abf9130d"
     },
     {
       "path": "docs/sector-wages.json",
@@ -290,11 +342,11 @@
     },
     {
       "path": "docs/verified-data.csv",
-      "sha256": "f6542a8b1f53a48c12c998efd637129ea04e70f1240411ed205d40c397e38252"
+      "sha256": "07f7466241ddaf4652b813d2dcbb3670f51f2e436faeee76e706ede682f2cadf"
     }
   ],
   "verificationDates": {
-    "housing": "2026-10-04",
+    "housing": "2026-12-24",
     "averageReferences": "2026-10-05",
     "hhAndDemography": "2026-10-06",
     "salaryDistribution": "2026-10-07",
@@ -305,6 +357,9 @@
     "portraitChapterMedia": "2026-10-30",
     "portraitHousingMedia": "2026-11-01",
     "hhAreas": "2026-12-24",
+    "citySupplements": "2026-12-24",
+    "mskSectors": "2026-12-24",
+    "kgdSectors": "2026-12-24",
     "ppp": "2026-12-24",
     "montrealContext": "2026-12-24",
     "montrealPay": "2026-12-24",

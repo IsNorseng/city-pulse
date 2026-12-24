@@ -35,7 +35,7 @@ function SalaryFact({label, row, note, children}: {
   if (row.value === null) return null;
   return <article className="labor-fact">
     <h2>{label}</h2>
-    <strong>{money(row.value)} ₽<small> / мес.</small></strong>
+    <strong>{money(row.value,1)} ₽<small> / мес.</small></strong>
     <p>{row.geo} · {row.period}</p>
     <p className="labor-muted">{row.basis === 'gross' ? 'До НДФЛ' : row.basis === 'net' ? 'На руки' : 'До или после налога — не указано'}. {note}</p>
     <div className="labor-fact-actions">
@@ -87,7 +87,7 @@ export function AverageSection({city, onUseSalary}: SalaryProps) {
         note="Половине работников начислили не больше этой суммы. Без малого бизнеса."
       />}
       {annual && <SalaryFact label="Средняя зарплата" row={annual}
-        note={sectorData ? 'Работники организаций всех отраслей.' : annual.scope}>
+        note={annual.scope.replace(/\. .+$/, '.')}>
         {annual.basis === 'gross' && <button type="button" className="text-button"
             onClick={() => onUseSalary(annual.value, `Средняя зарплата · ${annual.geo} · ${annual.period} · ${annual.source}`)}>
           В бюджет <ArrowRight size={15} aria-hidden="true"/>
@@ -96,6 +96,6 @@ export function AverageSection({city, onUseSalary}: SalaryProps) {
       {offer && <SalaryFact label="Медиана предложений hh.ru" row={offer}
         note={`В резюме ожидают ${money(hh.expectedMedian)} ₽ (медиана).`}/>}
     </div>
-    <p className="labor-note">Суммы указаны в ценах своего периода. Охват и даты различаются. Данные hh.ru относятся к вакансиям и резюме.</p>
+    <p className="labor-note">Суммы указаны в ценах своего периода. Охват и даты различаются. {offer && 'Данные hh.ru относятся к вакансиям и резюме.'}</p>
   </section>;
 }

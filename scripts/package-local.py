@@ -15,6 +15,7 @@ names = (
     "sector-wages.json", "hh-areas.json", "Прочитайте меня.txt", "media-credits.html",
     "fonts-prata-license.txt", "fonts-manrope-license.txt",
     "additional-context.html", "additional-data.json",
+    "city-supplements.json", "msk-sector-wages.json", "kgd-sector-wages.json",
     "ppp.json", "mtl-context.json", "mtl-pay.json", "overview.html",
 )
 if (args.source / "real-wages.json").exists():

@@ -36,7 +36,8 @@ for (const row of dataset.observations) {
   assert(!('date' in row), `Month must not masquerade as an exact day: ${key}`);
   assert.equal(isoPublished(row.published),fact.published);
   assert.equal(row.dateChecked,fact.verified_at);
-  assert.equal(row.dateChecked,dataset.checkedAt);
+  assert.match(row.dateChecked,/^\d{4}-\d{2}-\d{2}$/);
+  assert(row.dateChecked >= fact.published && row.dateChecked <= dataset.checkedAt);
   assert.equal(row.locator,fact.locator);
   assert.equal(row.aggregation,'mean');
   assert.equal(row.quality,'C');
@@ -60,6 +61,10 @@ for (const row of dataset.observations) {
   }
 }
 
+assert.equal(dataset.checkedAt,evidence.verified_at);
+assert.equal(dataset.checkedAt,dataset.observations.map(row=>row.dateChecked).sort().at(-1));
+assert.equal(evidence.facts.length,accepted.size);
+assert.equal(evidence.summary.numeric_observation_records,seen.size);
 assert.equal(seen.size,accepted.size,'Accepted observations and app data differ');
 const loader = fs.readFileSync(path.join(root,'lib/real-data.ts'),'utf8');
 assert(loader.includes('verified-observations.json'),'App must use the verified dataset');
