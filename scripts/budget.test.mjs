@@ -64,7 +64,7 @@ test('purchasing power does not infer a basket or hide negative balances',()=>{
 
 test('unobserved cities do not inherit the publication or invalidate existing extracts',()=>{
   const cities={...read('cities'), test:{name:'Тестовый город'}};
-  assert.deepEqual(verifyMarket({cities}),{areas:52,wages:21});
+  assert.deepEqual(verifyMarket({cities}),{areas:78,wages:23});
   const hh = read('hh-areas');
   hh.cities.spb.areas[0].value += 0.1;
   assert.throws(()=>verifyMarket({hh}));
@@ -92,4 +92,34 @@ test('Canadian housing uses bedrooms and net income, separate from the Russian o
   assert.equal(result.net,net);
   assert.equal(purchasingPower(net,rent).share.toFixed(2),'37.25');
   assert.equal(rubToCad(result.left).toFixed(2),'2510.00');
+});
+
+test('September offers for all four Russian cities share an observation basis',()=>{
+  for(const [rooms,moscow,baltic] of [[1,71200,35000],[2,110500,48000]]) {
+    for (const [key,rent] of [['msk',moscow],['kgd',baltic]]) {
+      assert(comparableRent(get('spb',rooms),get(key,rooms)));
+      assert.equal(purchasingPower(110000,get(key,rooms).value).afterRent,110000-rent);
+    }
+  }
+});
+
+test('new city extracts reject region substitutions, damaged age groups and incorrect wages',async()=>{
+  const {verifySupplements}=await import('./verify-supplements.mjs');
+  verifySupplements();
+  for (const change of [
+    d=>d.kgd.regionalHH.geoLevel='city',
+    d=>d.kgd.regionalHH.areas[4].value+=0.2,
+    d=>d.msk.pyramid.bins[4].male++,
+    d=>d.kgd.population.change++,
+    d=>d.msk.salary.value++,
+  ]) {
+    const data=read('city-supplements');
+    change(data);
+    assert.throws(()=>verifySupplements({data}));
+  }
+  for (const key of ['msk','kgd']) {
+    const sectors={msk:read('msk-sector-wages'),kgd:read('kgd-sector-wages')};
+    sectors[key].sectors[8].value++;
+    assert.throws(()=>verifySupplements({sectors}));
+  }
 });

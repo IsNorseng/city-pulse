@@ -1,12 +1,12 @@
 {
-  "verified_at": "2026-10-04",
+  "verified_at": "2026-12-24",
   "audit_method": "Direct web open of all three original corp.cian.ru pages, reading their current article bodies, application tables and methodology sections. No search snippets used for acceptance.",
   "app_source": "data/verified-observations.json",
   "summary": {
     "original_pages": 3,
     "directly_accessible_pages": 3,
-    "numeric_observation_records": 8,
-    "numeric_records_matching_ui": 8,
+    "numeric_observation_records": 16,
+    "numeric_records_matching_ui": 16,
     "numeric_discrepancies": 0,
     "unverified_numeric_records": 0
   },
@@ -18,7 +18,7 @@
       "content_type": "text/html",
       "published": "2026-09-22",
       "publication_locator": "Article date before title; web line 27",
-      "table_locator": "Приложение, rows Краснодар and Санкт-Петербург; web lines 55–58, 70, 86",
+      "table_locator": "Приложение, строки Санкт-Петербург, Краснодар, Москва и Калининград",
       "period": "2026-09",
       "period_evidence": "Application table explicitly specifies September 2026 for average 1-room and 2-room monthly rental rates; source describes third-quarter 2026 market.",
       "source_unit": "thousand RUB per month",
@@ -70,6 +70,46 @@
             "rent_2_quarter_percent"
           ],
           "locator": "Приложение, строка Санкт-Петербург; web line 86"
+        },
+        {
+          "city": "Москва",
+          "row_numeric_cells": [
+            71.2,
+            -0.7,
+            7.7,
+            110.5,
+            -18.6,
+            5.4
+          ],
+          "columns": [
+            "rent_1_thousand_RUB_month",
+            "rent_1_yoy_percent",
+            "rent_1_quarter_percent",
+            "rent_2_thousand_RUB_month",
+            "rent_2_yoy_percent",
+            "rent_2_quarter_percent"
+          ],
+          "locator": "Приложение, строка «Москва»"
+        },
+        {
+          "city": "Калининград",
+          "row_numeric_cells": [
+            35.0,
+            -7.9,
+            0.9,
+            48.0,
+            -8.4,
+            -3.2
+          ],
+          "columns": [
+            "rent_1_thousand_RUB_month",
+            "rent_1_yoy_percent",
+            "rent_1_quarter_percent",
+            "rent_2_thousand_RUB_month",
+            "rent_2_yoy_percent",
+            "rent_2_quarter_percent"
+          ],
+          "locator": "Приложение, строка «Калининград»"
         }
       ]
     },
@@ -80,7 +120,7 @@
       "content_type": "text/html",
       "published": "2026-09-28",
       "publication_locator": "Article date before title; web line 27",
-      "table_locator": "Приложение; table header web lines 65–68; Краснодар row line 80; Санкт-Петербург row line 96",
+      "table_locator": "Приложение, строки Санкт-Петербург, Краснодар, Москва и Калининград",
       "period": "2026-09",
       "period_evidence": "Application table explicitly specifies September 2026; article states third-quarter secondary market prices.",
       "source_unit": "thousand RUB per square metre, supported by table metric name and article context",
@@ -120,6 +160,34 @@
             "quarter_percent"
           ],
           "locator": "Приложение, строка Санкт-Петербург; web line 96"
+        },
+        {
+          "city": "Москва",
+          "row_numeric_cells": [
+            428.1,
+            14,
+            4.1
+          ],
+          "columns": [
+            "mean_price_thousand_RUB_sqm",
+            "yoy_percent",
+            "quarter_percent"
+          ],
+          "locator": "Приложение, строка «Москва»"
+        },
+        {
+          "city": "Калининград",
+          "row_numeric_cells": [
+            159.3,
+            7,
+            1.9
+          ],
+          "columns": [
+            "mean_price_thousand_RUB_sqm",
+            "yoy_percent",
+            "quarter_percent"
+          ],
+          "locator": "Приложение, строка «Калининград»"
         }
       ]
     },
@@ -130,7 +198,7 @@
       "content_type": "text/html",
       "published": "2026-01-13",
       "publication_locator": "Article date before title; web line 27",
-      "table_locator": "Приложение, table header web lines 51–53; Краснодар row line 65; Санкт-Петербург row line 80",
+      "table_locator": "Приложение, строки Санкт-Петербург, Краснодар, Москва и Калининград",
       "period": "2026-01",
       "period_evidence": "Average apartment cost column explicitly specifies January 2026; text also describes start-of-2026 yield calculation.",
       "source_unit": "million RUB per 1-room apartment",
@@ -177,6 +245,42 @@
             "yield_jan_2026_percent"
           ],
           "locator": "Приложение, строка Санкт-Петербург; web line 80"
+        },
+        {
+          "city": "Москва",
+          "row_numeric_cells": [
+            69.4,
+            15.0,
+            6.3,
+            5.8,
+            5.5
+          ],
+          "columns": [
+            "rent_1_thousand_RUB_month_jan_2026",
+            "mean_sale_1_million_RUB_jan_2026",
+            "yield_jan_2025_percent",
+            "yield_jul_2025_percent",
+            "yield_jan_2026_percent"
+          ],
+          "locator": "Приложение, строка «Москва»"
+        },
+        {
+          "city": "Калининград",
+          "row_numeric_cells": [
+            31.2,
+            6.5,
+            6.1,
+            7.7,
+            5.7
+          ],
+          "columns": [
+            "rent_1_thousand_RUB_month_jan_2026",
+            "mean_sale_1_million_RUB_jan_2026",
+            "yield_jan_2025_percent",
+            "yield_jul_2025_percent",
+            "yield_jan_2026_percent"
+          ],
+          "locator": "Приложение, строка «Калининград»"
         }
       ]
     }
@@ -327,6 +431,152 @@
       "matches_ui": true,
       "offer_vs_transaction_semantics": "unverified",
       "verified_at": "2026-10-04"
+    },
+    {
+      "cityKey": "msk",
+      "city": "Москва",
+      "id": "rent1",
+      "value": 71200,
+      "unit": "RUB/month",
+      "period": "2026-09",
+      "published": "2026-09-22",
+      "change_yoy_percent": -0.7,
+      "source_id": "cian_rent_sep_2026",
+      "source_value": 71.2,
+      "source_unit": "thousand RUB/month",
+      "conversion": "multiply by 1000",
+      "locator": "Приложение, строка «Москва», средняя ставка для 1-комн. квартир",
+      "status": "verified_direct_original",
+      "matches_ui": true,
+      "verified_at": "2026-12-24"
+    },
+    {
+      "cityKey": "msk",
+      "city": "Москва",
+      "id": "rent2",
+      "value": 110500,
+      "unit": "RUB/month",
+      "period": "2026-09",
+      "published": "2026-09-22",
+      "change_yoy_percent": -18.6,
+      "source_id": "cian_rent_sep_2026",
+      "source_value": 110.5,
+      "source_unit": "thousand RUB/month",
+      "conversion": "multiply by 1000",
+      "locator": "Приложение, строка «Москва», средняя ставка для 2-комн. квартир",
+      "status": "verified_direct_original",
+      "matches_ui": true,
+      "verified_at": "2026-12-24"
+    },
+    {
+      "cityKey": "msk",
+      "city": "Москва",
+      "id": "sqm",
+      "value": 428100,
+      "unit": "RUB/sqm",
+      "period": "2026-09",
+      "published": "2026-09-28",
+      "change_yoy_percent": 14,
+      "source_id": "cian_sqm_sep_2026",
+      "source_value": 428.1,
+      "source_unit": "thousand RUB/sqm",
+      "conversion": "multiply by 1000",
+      "locator": "Приложение, строка «Москва», средняя цена кв. м",
+      "status": "verified_direct_original",
+      "matches_ui": true,
+      "verified_at": "2026-12-24"
+    },
+    {
+      "cityKey": "msk",
+      "city": "Москва",
+      "id": "sale1",
+      "value": 15000000,
+      "unit": "RUB",
+      "period": "2026-01",
+      "published": "2026-01-13",
+      "change_yoy_percent": null,
+      "source_id": "cian_sale1_jan_2026",
+      "source_value": 15.0,
+      "source_unit": "million RUB",
+      "conversion": "multiply by 1000000",
+      "locator": "Приложение, строка «Москва», средняя стоимость 1-к квартиры",
+      "status": "verified_direct_original_numeric_mean_period_secondary_market",
+      "matches_ui": true,
+      "offer_vs_transaction_semantics": "unverified",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "cityKey": "kgd",
+      "city": "Калининград",
+      "id": "rent1",
+      "value": 35000,
+      "unit": "RUB/month",
+      "period": "2026-09",
+      "published": "2026-09-22",
+      "change_yoy_percent": -7.9,
+      "source_id": "cian_rent_sep_2026",
+      "source_value": 35.0,
+      "source_unit": "thousand RUB/month",
+      "conversion": "multiply by 1000",
+      "locator": "Приложение, строка «Калининград», средняя ставка для 1-комн. квартир",
+      "status": "verified_direct_original",
+      "matches_ui": true,
+      "verified_at": "2026-12-24"
+    },
+    {
+      "cityKey": "kgd",
+      "city": "Калининград",
+      "id": "rent2",
+      "value": 48000,
+      "unit": "RUB/month",
+      "period": "2026-09",
+      "published": "2026-09-22",
+      "change_yoy_percent": -8.4,
+      "source_id": "cian_rent_sep_2026",
+      "source_value": 48.0,
+      "source_unit": "thousand RUB/month",
+      "conversion": "multiply by 1000",
+      "locator": "Приложение, строка «Калининград», средняя ставка для 2-комн. квартир",
+      "status": "verified_direct_original",
+      "matches_ui": true,
+      "verified_at": "2026-12-24"
+    },
+    {
+      "cityKey": "kgd",
+      "city": "Калининград",
+      "id": "sqm",
+      "value": 159300,
+      "unit": "RUB/sqm",
+      "period": "2026-09",
+      "published": "2026-09-28",
+      "change_yoy_percent": 7,
+      "source_id": "cian_sqm_sep_2026",
+      "source_value": 159.3,
+      "source_unit": "thousand RUB/sqm",
+      "conversion": "multiply by 1000",
+      "locator": "Приложение, строка «Калининград», средняя цена кв. м",
+      "status": "verified_direct_original",
+      "matches_ui": true,
+      "verified_at": "2026-12-24"
+    },
+    {
+      "cityKey": "kgd",
+      "city": "Калининград",
+      "id": "sale1",
+      "value": 6500000,
+      "unit": "RUB",
+      "period": "2026-01",
+      "published": "2026-01-13",
+      "change_yoy_percent": null,
+      "source_id": "cian_sale1_jan_2026",
+      "source_value": 6.5,
+      "source_unit": "million RUB",
+      "conversion": "multiply by 1000000",
+      "locator": "Приложение, строка «Калининград», средняя стоимость 1-к квартиры",
+      "status": "verified_direct_original_numeric_mean_period_secondary_market",
+      "matches_ui": true,
+      "offer_vs_transaction_semantics": "unverified",
+      "verified_at": "2026-12-24"
     }
   ],
   "discrepancies": [
@@ -360,5 +610,5 @@
       "resolution": "В рабочем наборе periodPrecision=month; поля точной даты замера нет. Даты публикации и проверки указаны отдельно."
     }
   ],
-  "release_note": "Числовые выписки сохранены без изменения. При подготовке фиксированного выпуска месячные ключи отделены от точных дат; неопределённый тип январской стоимости и ошибка единицы м² раскрыты в интерфейсе."
+  "release_note": "Предыдущие выписки сохранены. Москва и Калининград сверены по тем же трём таблицам 24 декабря 2026 года. Дата сверки указана в каждой записи."
 }

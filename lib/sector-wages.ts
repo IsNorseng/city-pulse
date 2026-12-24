@@ -1,3 +1,5 @@
+import kaliningrad from '../data/kgd-sector-wages.json';
+import moscow from '../data/msk-sector-wages.json';
 import dataset from '../data/sector-wages.json';
 import type {CityKey} from './pulse-data';
 
@@ -9,12 +11,13 @@ export type SectorWage = {
   locator: string;
 };
 
-export type SectorWagesDataset = Omit<typeof dataset, 'cityKey' | 'sectors'> & {
+export type SectorWagesDataset = Omit<typeof dataset, 'cityKey' | 'sectors' | 'source'> & {
+  source: typeof dataset.source | typeof moscow.source | typeof kaliningrad.source;
   cityKey: CityKey;
   sectors: SectorWage[];
 };
 
-export const sectorWageDatasets: SectorWagesDataset[] = [dataset as SectorWagesDataset];
+export const sectorWageDatasets: SectorWagesDataset[] = [dataset, moscow, kaliningrad] as SectorWagesDataset[];
 const byCity = new Map(sectorWageDatasets.map(item => [item.cityKey, item]));
 
 export function sectorWagesForCity(city: CityKey): SectorWagesDataset | undefined {

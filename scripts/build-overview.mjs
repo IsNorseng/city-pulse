@@ -1,5 +1,5 @@
 // A standalone document with no external dependencies, also readable if the Vite entry fails.
-export function overview({read,esc,num,link,housing,averages,sectorWages}) {
+export function overview({read,esc,num,link,housing,averages,sectors}) {
   const cities = read('data/cities.json');
   const pay = read('data/mtl-pay.json'), context = read('data/mtl-context.json');
   const {factors,year} = read('data/ppp.json');
@@ -19,12 +19,13 @@ export function overview({read,esc,num,link,housing,averages,sectorWages}) {
     }
     const rent = housing.filter(r=>r.cityKey===key && ['rent1','rent2'].includes(r.id));
     const annual = averages.find(a=>a.cityKey===key && a.id==='salary' && a.period===year+' год');
-    const salary = sectorWages.cityKey===key && sectorWages.periodKey===String(year)
-      ? {value:sectorWages.overall.value, url:sectorWages.source.url,scope:'Работники организаций. Начислено до НДФЛ.'}
+    const sector = sectors.find(s=>s.cityKey===key && s.periodKey===String(year));
+    const salary = sector
+      ? {value:sector.overall.value,url:sector.source.url,scope:sector.scope}
       : annual && {...annual,scope:annual.scope+(annual.basis==='unspecified'?' Налоговая база не указана.':'')};
     if (!salary && !rent.length) return '';
     return `<article>${heading}
-      ${salary ? `<strong>${num(salary.value)} ₽</strong><p>Средняя зарплата</p><p>${esc(salary.scope)} ${link(salary.url,'Источник')}</p>` : ''}
+      ${salary ? `<strong>${num(salary.value,Number.isInteger(salary.value)?0:1)} ₽</strong><p>Средняя зарплата</p><p>${esc(salary.scope)} ${link(salary.url,'Источник')}</p>` : ''}
       ${rent.length ? '<h3>Аренда · город</h3>' : ''}
       ${rent.map(r=>`<div>${r.rooms}-комн. · ${num(r.value)} ₽</div>`).join('')}
       ${rent.length ? `<p>${esc(rent[0].period)} · ${link(rent[0].url,'Циан')}</p>` : ''}</article>`;

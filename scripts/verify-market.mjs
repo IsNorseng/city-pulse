@@ -11,8 +11,17 @@ const sections = [...'ABCDEFGHIJKLMNOPQRS'];
 const hhPages = {
   spb: 'https://stats.hh.ru/saint_petersburg?vacanciesForDisabilitiesProfArea=sales',
   krd: 'https://stats.hh.ru/krasnodar',
+  msk: 'https://stats.hh.ru/moscow',
 };
 const wageReports = {
+  msk: {
+    source: 'Мосстат', geoLevel: 'federal_subject',
+    url: 'https://77.rosstat.gov.ru/storage/mediabank/%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20%D0%B2%20%D1%86%D0%B8%D1%84%D1%80%D0%B0%D1%85%202025.pdf#page=24',
+  },
+  kgd: {
+    source: 'Администрация Калининграда', geoLevel: 'city',
+    url: 'https://www.klgd.ru/activity/economy/planirovaniye/prognoz/otkorrekt_prognoz2026_2031.pdf#page=28',
+  },
   spb: {
     source: 'Петростат', geoLevel: 'federal_subject',
     url: 'https://78.rosstat.gov.ru/storage/mediabank/11000326.pdf#page=27',
@@ -22,6 +31,44 @@ const wageReports = {
     url: 'https://23.rosstat.gov.ru/storage/mediabank/SEP_Kk_press%20_2025.pdf#page=1',
   },
 };
+
+// The API stores decimal strings and indexes January as month 0. A professional
+// area is identified by its publisher code, never by its rank in another city.
+function verifyHHExtract(api, hh, month) {
+  assert.equal(api.url, 'https://stats.hh.ru/api/v1/data/RU');
+  assert.equal(hh.dataURL, api.url);
+  assert.equal(api.period, hh.periodKey);
+  assert.equal(api.monthIndex, month.getUTCMonth());
+  assert.equal(api.yearColumn, String(month.getUTCFullYear()));
+  assert.match(api.sha256, /^[a-f0-9]{64}$/);
+  assert.match(api.profileSource, /^https:\/\/stats\.hh\.ru\/assets\/main-[a-f0-9]+\.js$/);
+  assert.match(api.profileSourceSha256, /^[a-f0-9]{64}$/);
+  assert.deepEqual(Object.keys(api.cities).sort(), Object.keys(hhPages).sort());
+  assert.deepEqual(Object.keys(api.profileLabels), Array.from({length:26}, (_,i)=>String(i+1)));
+  assert.equal(new Set(Object.values(api.profileLabels)).size, 26);
+  for (const [key, row] of Object.entries(api.cities)) {
+    const data = hh.cities[key];
+    assert(data && data.areaId === row.id && data.geo === row.geo, key + ' hh API territory');
+    if (key === 'msk') {
+      assert.equal(row.id, '1');
+      assert.equal(row.areaURL, 'https://api.hh.ru/areas/1');
+      assert.match(row.areaSha256, /^[a-f0-9]{64}$/);
+    }
+    const {numberVacancies,numberResumes,hhindex,averageCompensation,averageExpected} = row.all;
+    assert.match(numberVacancies, /^[1-9]\d*$/);
+    assert.match(numberResumes, /^\d+$/);
+    assert.equal(Number((Number(numberResumes)/Number(numberVacancies)).toFixed(1)), data.overall, key+' hh ratio');
+    assert.equal(Number(hhindex), data.overall);
+    assert.equal(Math.round(Number(averageCompensation)), data.offeredMedian);
+    assert.equal(Math.round(Number(averageExpected)), data.expectedMedian);
+    assert.deepEqual(Object.keys(row.hhindexByCode), Object.keys(api.profileLabels));
+    const byName = new Map(data.areas.map(item=>[item.name,item.value]));
+    for (const [code, value] of Object.entries(row.hhindexByCode)) {
+      assert.match(value, /^\d+(?:\.\d+)?$/);
+      assert.equal(Number(value), byName.get(api.profileLabels[code]), key + ' hh API profile ' + code);
+    }
+  }
+}
 
 function verifyHH(cities, hh, evidence) {
   assert.equal(hh.schemaVersion, 1);
@@ -42,6 +89,8 @@ function verifyHH(cities, hh, evidence) {
   assert.deepEqual(hh.thresholds.map(step => step.min), [0, 2, 4, 8, 12]);
   for (const step of hh.thresholds) assert.match(step.label, /\S/);
   assert.deepEqual(Object.keys(hh.cities).sort(), Object.keys(evidence.hh).sort(), 'hh coverage differs from extract');
+  assert.deepEqual(Object.keys(hh.cities).sort(), Object.keys(hhPages).sort(), 'hh coverage differs from reviewed pages');
+  verifyHHExtract(evidence.hhApi,hh,month);
 
   let count = 0;
   for (const [key, raw] of Object.entries(evidence.hh)) {

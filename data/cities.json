@@ -2,36 +2,76 @@
   "spb": {
     "name": "Санкт-Петербург",
     "locative": "Петербурге",
-    "edition": "Ж / СПБ / 003",
-    "titleLines": ["Санкт-", "Петербург"],
+    "edition": "Ж / СПБ / 004",
+    "titleLines": [
+      "Санкт-",
+      "Петербург"
+    ],
     "artRow": 0,
     "alt": "Акварельная панорама Петербурга с Невы",
     "currency": "RUB",
     "country": "RU",
     "hhAreaId": "2",
-    "region": "Санкт-Петербург"
+    "region": "Санкт-Петербург",
+    "artSet": "classic"
   },
   "krd": {
     "name": "Краснодар",
     "locative": "Краснодаре",
-    "edition": "Ж / КРД / 003",
-    "titleLines": ["Краснодар"],
+    "edition": "Ж / КРД / 004",
+    "titleLines": [
+      "Краснодар"
+    ],
     "artRow": 1,
     "alt": "Краснодарский парк и стадион в зелени",
     "currency": "RUB",
     "country": "RU",
     "hhAreaId": "53",
-    "region": "Краснодарский край"
+    "region": "Краснодарский край",
+    "artSet": "classic"
+  },
+  "msk": {
+    "name": "Москва",
+    "locative": "Москве",
+    "edition": "Ж / МСК / 004",
+    "titleLines": [
+      "Москва"
+    ],
+    "artRow": 0,
+    "artSet": "rivers",
+    "alt": "Московский Кремль со стороны Москвы-реки",
+    "currency": "RUB",
+    "country": "RU",
+    "region": "Москва",
+    "hhAreaId": "1"
+  },
+  "kgd": {
+    "name": "Калининград",
+    "locative": "Калининграде",
+    "edition": "Ж / КЛД / 004",
+    "titleLines": [
+      "Калининград"
+    ],
+    "artRow": 1,
+    "artSet": "rivers",
+    "alt": "Маяк Рыбной деревни и набережная Преголи в Калининграде",
+    "currency": "RUB",
+    "country": "RU",
+    "region": "Калининградская область",
+    "hhAreaId": "41"
   },
   "mtl": {
     "name": "Монреаль",
     "locative": "Монреале",
-    "edition": "Ж / MTL / 003",
-    "titleLines": ["Монреаль"],
+    "edition": "Ж / MTL / 004",
+    "titleLines": [
+      "Монреаль"
+    ],
     "artRow": 2,
     "alt": "Осенний Монреаль у реки Святого Лаврентия",
     "currency": "CAD",
     "country": "CA",
-    "region": "Квебек"
+    "region": "Квебек",
+    "artSet": "classic"
   }
 }
