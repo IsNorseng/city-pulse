@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {build} from 'vite';
-import react from '@vitejs/plugin-react';
 import {writeLocalGuide} from './scripts/build-local-guide.mjs';
 import {referenceFiles, observationCount} from './scripts/build-methodology.mjs';
 
@@ -19,7 +18,7 @@ for (const name of referenceFiles) {
 }
 
 await build({
-  configFile:false, publicDir:false, root, plugins:[react()],
+  publicDir:false, root,
   resolve:{alias:{'@':root}},
   define:{'process.env.NODE_ENV':'"production"'},
   build:{

@@ -99,8 +99,8 @@ export function verifyProfile({
   dataset = read('data/verified-city-profile.json'),
   audit = read('data/evidence/city-profile-audit.json'),
   snapshot = read('data/evidence/hh-cities-snapshot.json'),
-  loaderSource = text('lib/extended-data.ts'),
-  componentSource = text('components/pulse-extended.tsx'),
+  loaderSource = text('scripts/build-reader.mjs'),
+  componentSource = text('lib/reader-data.ts'),
   quiet = false,
 } = {}) {
   assert.equal(dataset.checkedAt, checkedAt);
@@ -311,7 +311,7 @@ export function verifyProfile({
       }
     }
   }
-  assert(loaderSource.includes('verified-city-profile.json'), 'Profile cards must read the verified profile dataset');
+  assert(loaderSource.includes("read('verified-city-profile')"), 'Profile cards must read the verified profile dataset');
   assert(!/\b(netSalary|onUseSalary|setCustom|setIncome|configure_city_budget)\b/.test(componentSource), 'Extended facts must not automatically pass unestablished salaries to the budget');
   const ages=read('data/demography-age-sex.json');
   assert.equal(ages.checkedAt,'2026-10-06');

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
-import {emptyDraft, calculateBudget, purchasingPower, comparableRent, netSalary} from '../lib/budget.ts';
+import {partialBalance, relocationIncome, emptyDraft, calculateBudget, purchasingPower, comparableRent, netSalary} from '../lib/budget.ts';
 import {cadToRub, pppRate, rubToCad, weeklyToMonthly} from '../lib/ppp.ts';
 import {verifyMarket} from './verify-market.mjs';
 
@@ -12,7 +12,7 @@ const complete = {income:90000, utilities:0, food:10000, transport:2000, connect
 const draft = patch => ({...emptyDraft(),custom:{...complete,...patch}});
 
 test('the same net income is compared against the same apartment type',()=>{
-  for(const [rooms,spbLeft,krdLeft] of [[1,44400,63700],[2,22800,47600]]){
+  for(const [rooms,spbLeft,krdLeft] of [[1,47300,64500],[2,25300,48500]]){
     const a = get('spb',rooms), b = get('krd',rooms);
     assert(comparableRent(a,b));
     for (const [price,expected] of [[a,spbLeft],[b,krdLeft]]) {
@@ -94,8 +94,8 @@ test('Canadian housing uses bedrooms and net income, separate from the Russian o
   assert.equal(rubToCad(result.left).toFixed(2),'2510.00');
 });
 
-test('September offers for all four Russian cities share an observation basis',()=>{
-  for(const [rooms,moscow,baltic] of [[1,71200,35000],[2,110500,48000]]) {
+test('December offers for all four Russian cities share an observation basis',()=>{
+  for(const [rooms,moscow,baltic] of [[1,69200,32100],[2,106900,42300]]) {
     for (const [key,rent] of [['msk',moscow],['kgd',baltic]]) {
       assert(comparableRent(get('spb',rooms),get(key,rooms)));
       assert.equal(purchasingPower(110000,get(key,rooms).value).afterRent,110000-rent);
@@ -122,4 +122,24 @@ test('new city extracts reject region substitutions, damaged age groups and inco
     sectors[key].sectors[8].value++;
     assert.throws(()=>verifySupplements({sectors}));
   }
+});
+
+test('partial spending updates the preview without reporting a complete budget',()=>{
+  const calc=custom=>calculateBudget({...emptyDraft(),custom},42700);
+  const start=calc({income:110000,food:18000});
+  assert.equal(start.left,null);
+  assert.equal(partialBalance(start),49300);
+  assert.equal(partialBalance(calc({income:110000,food:18000,transport:2500})),46800);
+  assert.equal(partialBalance(calc({income:110000,food:-1})),null);
+  assert.equal(partialBalance(calc({income:110000,rent:null})),null);
+  assert.equal(partialBalance(calc({income:110000,rent:0,food:0})),110000);
+  assert.equal(partialBalance(calc({...complete})),35300);
+});
+test('relocation keeps the balance after rent, including custom rent and empty fields',()=>{
+  const a=get('spb',1).value,b=get('msk',1).value;
+  assert.equal(relocationIncome(110000,a,b),136500);
+  assert.equal(relocationIncome(110000,26000,b),153200);
+  assert.equal(relocationIncome(110000,null,b),null);
+  assert.equal(relocationIncome(null,a,b),null);
+  assert.equal(relocationIncome(110000,b,a),83500);
 });

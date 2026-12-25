@@ -4,7 +4,6 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {build} from 'vite';
 import {referenceFiles} from './build-methodology.mjs';
-import {writeMediaCredits} from './build-media-credits.mjs';
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const readData = name => JSON.parse(fs.readFileSync(`data/${name}.json`, 'utf8'));
@@ -15,28 +14,14 @@ const listFiles = directory => fs.readdirSync(directory, {recursive:true, withFi
 // Publish only known files. In particular, never deploy a previous public/local.html.
 await build({build:{copyPublicDir:false, assetsInlineLimit:0}});
 for (const file of ['favicon.svg', ...referenceFiles]) {
-  if (file !== 'media-credits.html') fs.copyFileSync(`public/${file}`, `dist/${file}`);
+  fs.copyFileSync(`public/${file}`, `dist/${file}`);
 }
 fs.writeFileSync('dist/.nojekyll', '\n');
-
-// Share the exact asset URLs between the cover and the credits for browser caching.
-const assets = new Map(listFiles('dist/assets').map(file => [
-  digest(fs.readFileSync(file)), path.relative('dist',file).split(path.sep).join('/'),
-]));
-writeMediaCredits('dist', asset => {
-  if (!assets.has(asset.sha256)) {
-    // Photos kept exclusively for the credits can be absent from the Vite graph.
-    const name = `assets/${asset.sha256.slice(0,16)}${path.extname(asset.localFile)}`;
-    fs.writeFileSync(`dist/${name}`,asset.buffer);
-    assets.set(asset.sha256,name);
-  }
-  return './' + assets.get(asset.sha256);
-});
 
 // Catch broken relative links before copying a publishable release.
 for (const file of fs.readdirSync('dist').filter(name=>name.endsWith('.html'))) {
   const html=fs.readFileSync('dist/'+file,'utf8');
-  if (/(data:image\/jpeg|data:font\/ttf)/.test(html)) throw new Error('Inlined media in ' + file);
+  if (/data:(image|font)\//.test(html)) throw new Error('Inlined media in ' + file);
   for (const [,url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (/^(https?:|#)/.test(url)) continue;
     if (url.startsWith('/') || !fs.existsSync(path.join('dist',url.split('#')[0]))) {
@@ -45,13 +30,26 @@ for (const file of fs.readdirSync('dist').filter(name=>name.endsWith('.html'))) 
   }
 }
 
+// Track the bytes of a fresh page, without archive downloads or HTTP compression.
+const assets=listFiles('dist/assets');
+const size=file=>fs.statSync(file).size;
+const common=size('dist/index.html')+assets.filter(f=>/\.(css|js|woff2)$/.test(f)).reduce((n,f)=>n+size(f),0);
+for (const city of Object.keys(readData('cities'))) {
+  const find=key=>assets.find(f=>path.basename(f).startsWith(key+'-') && f.endsWith('.webp') &&
+    !path.basename(f).startsWith(key+'-cup-'));
+  const scene=find(city), cup=find(city+'-cup');
+  if(!scene || !cup) throw Error('Missing city illustration for '+city);
+  const bytes=common+size(scene);
+  console.log(city+' · '+bytes+' bytes for first view');
+  if(bytes>350000)console.warn('Check the size of the main page assets.');
+}
+
 fs.mkdirSync('docs',{recursive:true});
 // Only assets is generated wholesale. Preserve the separately maintained audit files.
 fs.rmSync('docs/assets',{recursive:true,force:true});
 if (!referenceFiles.includes('real-wages.json')) fs.rmSync('docs/real-wages.json',{force:true});
 fs.cpSync('dist','docs',{recursive:true});
 
-const media = readData('portrait-media');
 const context = readData('additional-context');
 const verificationDates = {
   housing:readData('verified-observations').checkedAt,
@@ -59,11 +57,8 @@ const verificationDates = {
   hhAndDemography:readData('demography-age-sex').checkedAt,
   salaryDistribution:readData('verified-city-profile').checkedAt,
   sectorWages:readData('sector-wages').checkedAt,
-  portraitMedia:media.retrievedAt,
   additionalContext:context.checkedAt,
   additionalTraffic:context.trafficCheckedAt,
-  portraitChapterMedia:media.chapterPhotosCheckedAt,
-  portraitHousingMedia:media.housingPhotosCheckedAt,
   hhAreas:readData('hh-areas').checkedAt,
   citySupplements:Object.values(readData('city-supplements')).flatMap(s=>[s.salary.dateChecked,s.population.dateChecked,s.pyramid?.dateChecked,s.regionalHH?.checkedAt]).filter(Boolean).sort().at(-1),
   mskSectors:readData('msk-sector-wages').checkedAt,

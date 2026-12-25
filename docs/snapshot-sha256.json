@@ -1,64 +1,64 @@
 {
-  "generatedAt": "2026-12-24",
-  "checkedAt": "2026-12-24",
+  "generatedAt": "2026-12-25",
+  "checkedAt": "2026-12-25",
   "algorithm": "SHA-256",
   "purpose": "Идентификация файлов фиксированного среза. Контрольная сумма не подтверждает достоверность первоисточника.",
   "files": [
     {
-      "path": "assets/fonts/manrope-Manrope[wght].ttf",
-      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
-    },
-    {
       "path": "assets/fonts/manrope-OFL.txt",
       "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+    },
+    {
+      "path": "assets/fonts/manrope.woff2",
+      "sha256": "30b83738add8c9edd9e3450b98036a9a8fb5668d0cbd4eb0ce5fe6761197f21f"
     },
     {
       "path": "assets/fonts/prata-OFL.txt",
       "sha256": "32764329c9543658d478cc1c045a15f050084592551ea02d96293cc7f09daff3"
     },
     {
-      "path": "assets/fonts/prata-Prata-Regular.ttf",
-      "sha256": "3b2b880737be3bda5f03554297b758516876157c88f9e3b3bae8fa1fc96a2c2c"
+      "path": "assets/fonts/prata.woff2",
+      "sha256": "cbc3e0ad8bfedd5070066354b7f0df314aec25461eb56506bf6d1525240e0c78"
     },
     {
-      "path": "assets/illustrations/atlas-004.webp",
-      "sha256": "5a1b304ae1f3a522efa6cd32d68de1e091fc4b44c06162799479237886beb259"
+      "path": "assets/illustrations/kgd-cup.webp",
+      "sha256": "56e03503f8a5d2d94f94603a59052087eebcb663c5dc98c5dda55a4503cd2de9"
     },
     {
-      "path": "assets/illustrations/atlas.webp",
-      "sha256": "340ac6987230f84fc2f02496a8cb70e930d366156dfdcc17b239c3e5fec717e8"
+      "path": "assets/illustrations/kgd.webp",
+      "sha256": "ea75fd1af44e8c75478821d279d76fc7f9c75219398b8894ad0c11ad8cc43b68"
     },
     {
-      "path": "assets/illustrations/sketches-004.webp",
-      "sha256": "c5686240f74c1ff0ad1d5a9887b970efa1c31dce60b3f45fc8b7c1c6ed2abeb4"
+      "path": "assets/illustrations/krd-cup.webp",
+      "sha256": "865917d6a4e8597ead516a10e83236e94401cb7e89da38e8d521c00cc394b001"
     },
     {
-      "path": "assets/illustrations/sketches.webp",
-      "sha256": "e8aee1c6a13ecfef092d250677cf5a044aa50d1211ea93c78e7541401d7a8876"
+      "path": "assets/illustrations/krd.webp",
+      "sha256": "fcd5b4f28e4e61769e97a2f65fe49a7bcda76e82e53078689c3386f70f2cd0f6"
     },
     {
-      "path": "assets/photos/krd-housing-2019.jpg",
-      "sha256": "eaf329048f06c63717fcfe5d07219fd8d70e7bb56f2e47adeaf856998133105d"
+      "path": "assets/illustrations/msk-cup.webp",
+      "sha256": "3d47058bec2afe15430ad98e86e774bb0baf820f27d4cf6a5a8fbd82767fc2b2"
     },
     {
-      "path": "assets/photos/krd-krasnaya-2016.jpg",
-      "sha256": "9bc3d286d02fc5e232100deea32a31d0d95498be2a3bab99276589661d78de73"
+      "path": "assets/illustrations/msk.webp",
+      "sha256": "4f109a2aa76d26f2174dd1443d0c8844fdb6fdfdb428a9668afb46d23205595b"
     },
     {
-      "path": "assets/photos/krd-park.jpg",
-      "sha256": "df7032fb47628d49700de6b3d7eb4f8bf0e37c3a57effe6d798f284af49e3ee7"
+      "path": "assets/illustrations/mtl-cup.webp",
+      "sha256": "36ed5618c127d94008b6b66e37c678a0cc7fab39b532278f64ad520a0d6d1d01"
     },
     {
-      "path": "assets/photos/spb-cafe-singer-2014.jpg",
-      "sha256": "f03f180c94b2c7ee5c0e1a02d6d91bf022bb0b4143fae1648660f6e7e0cae573"
+      "path": "assets/illustrations/mtl.webp",
+      "sha256": "6619462f325007e7bbcf8fe78dd8099a5ceeb36dfd287a36554a8ca84e783f3f"
     },
     {
-      "path": "assets/photos/spb-facade-2025.jpg",
-      "sha256": "988042c1422d67a28b37aaf8180042513926bf59d897d65b8299189816a31efb"
+      "path": "assets/illustrations/spb-cup.webp",
+      "sha256": "f207ae6e0c862f11fd716575b25fe4cacc13fd4820fef19305575174f2bdacc5"
     },
     {
-      "path": "assets/photos/spb-neva.jpg",
-      "sha256": "a20d0184e1a51d814a18c2fd9ca36df45650df92bcb5b1694fac89dbf13dee58"
+      "path": "assets/illustrations/spb.webp",
+      "sha256": "808c480c869e27fbeb040b5b1516cca76a035ef68ccd31e734066c6986681a86"
     },
     {
       "path": "data/additional-context.json",
@@ -74,7 +74,7 @@
     },
     {
       "path": "data/cities.json",
-      "sha256": "e3282b7241af15a68ff141d0708d404de7e566e2f8f68f1a82f3fab805c6e8c4"
+      "sha256": "efcb2a61f5e4f313a96f88ccec4336e9594d0606ba36e956d04a7d4a13d0a3b4"
     },
     {
       "path": "data/city-supplements.json",
@@ -90,7 +90,7 @@
     },
     {
       "path": "data/evidence/additional-trends-audit.json",
-      "sha256": "152cefcfb32ad68eb24dd540de8b0d0bf545c3366c2a55e0b3474ab86ea67182"
+      "sha256": "85cf40753f572e6c5bf4b8fffb2de0b5a27c3a4e6310a1c343a1b1274a1c8b4f"
     },
     {
       "path": "data/evidence/additional-universities-audit.json",
@@ -102,7 +102,7 @@
     },
     {
       "path": "data/evidence/cian-direct-audit.json",
-      "sha256": "7d8f3274f35013227859067dff8aed38a9dea35f5f9bce2b0dabd888c72be344"
+      "sha256": "8c2cdd837f542b6a85db81cb2e53677341d0d1fd3874eeed143c8e9da533e2d7"
     },
     {
       "path": "data/evidence/city-profile-audit.json",
@@ -130,7 +130,7 @@
     },
     {
       "path": "data/evidence/mtl-extract.json",
-      "sha256": "18a554deebf12606925013f2a377b68c259b860317c2deae3f4e644f54ab60e9"
+      "sha256": "7623c08509efa79c2c7de7b605358581ea3ac12d4bd26323ff91b1cd1e783359"
     },
     {
       "path": "data/evidence/ndfl-rules.json",
@@ -162,11 +162,11 @@
     },
     {
       "path": "data/mtl-pay.json",
-      "sha256": "580bc9037fe321cbd2acd8a03bec324e8e5c3e7cfbff19624478ed1fc133e953"
+      "sha256": "2d6c501884a8832fc65492296f9467772a57fd904e845e768ae41f3e45013b49"
     },
     {
       "path": "data/portrait-media.json",
-      "sha256": "cc234b182bf4a1350ee187587e630e6b120f41f5529864ef8d4f1df4177b1a7e"
+      "sha256": "8c879407e60513aa4625f5af7dfd416f10f378ad824a4d1ebc9c19d145473035"
     },
     {
       "path": "data/ppp.json",
@@ -190,7 +190,7 @@
     },
     {
       "path": "data/verified-observations.json",
-      "sha256": "1da29720199dc630b44e6538075804a97c7dd42c5eb53fd910a9c02467315dcf"
+      "sha256": "6c73ffc6392fc3bfcec56464bbc891198d625dedcffa9ae1e717675bdd1afda7"
     },
     {
       "path": "docs/.nojekyll",
@@ -198,75 +198,67 @@
     },
     {
       "path": "docs/additional-context.html",
-      "sha256": "238de3675851ef5c4c4449c3b274acab2a25ced0d70cf8ff565179f4b4212ea2"
+      "sha256": "434d475a015a3cc19bd6899be584d58326df13a9d3bb50dd0c588dfe0e9e52bf"
     },
     {
       "path": "docs/additional-data.json",
-      "sha256": "025b77fd67f4a1f678ac169fb127b5f2ffc522350498dd316767a800ac4820ec"
+      "sha256": "67507ec811fa631d28e148aac6a6da00afb362d7c67bede51b53c72c25816301"
     },
     {
-      "path": "docs/assets/988042c1422d67a2.jpg",
-      "sha256": "988042c1422d67a28b37aaf8180042513926bf59d897d65b8299189816a31efb"
+      "path": "docs/assets/index-A_lDgKS-.css",
+      "sha256": "0f003037d02f3a549ba5ba05489df5742ead70c4070f3e70efcadca4b26781da"
     },
     {
-      "path": "docs/assets/9bc3d286d02fc5e2.jpg",
-      "sha256": "9bc3d286d02fc5e232100deea32a31d0d95498be2a3bab99276589661d78de73"
+      "path": "docs/assets/index-DkSP4rsH.js",
+      "sha256": "bf0f929de6bfa8a23d573e6c79527205620c699f6b1afadb851a1a387e76b8ae"
     },
     {
-      "path": "docs/assets/a20d0184e1a51d81.jpg",
-      "sha256": "a20d0184e1a51d814a18c2fd9ca36df45650df92bcb5b1694fac89dbf13dee58"
+      "path": "docs/assets/kgd-BpFxkAXi.webp",
+      "sha256": "ea75fd1af44e8c75478821d279d76fc7f9c75219398b8894ad0c11ad8cc43b68"
     },
     {
-      "path": "docs/assets/atlas-004-DeZjrt2x.webp",
-      "sha256": "5a1b304ae1f3a522efa6cd32d68de1e091fc4b44c06162799479237886beb259"
+      "path": "docs/assets/kgd-cup-B4JMH_p7.webp",
+      "sha256": "56e03503f8a5d2d94f94603a59052087eebcb663c5dc98c5dda55a4503cd2de9"
     },
     {
-      "path": "docs/assets/atlas-5qp8CYSZ.webp",
-      "sha256": "340ac6987230f84fc2f02496a8cb70e930d366156dfdcc17b239c3e5fec717e8"
+      "path": "docs/assets/krd-63Eqzi0u.webp",
+      "sha256": "fcd5b4f28e4e61769e97a2f65fe49a7bcda76e82e53078689c3386f70f2cd0f6"
     },
     {
-      "path": "docs/assets/df7032fb47628d49.jpg",
-      "sha256": "df7032fb47628d49700de6b3d7eb4f8bf0e37c3a57effe6d798f284af49e3ee7"
+      "path": "docs/assets/krd-cup-7yTOX6Pj.webp",
+      "sha256": "865917d6a4e8597ead516a10e83236e94401cb7e89da38e8d521c00cc394b001"
     },
     {
-      "path": "docs/assets/eaf329048f06c637.jpg",
-      "sha256": "eaf329048f06c63717fcfe5d07219fd8d70e7bb56f2e47adeaf856998133105d"
+      "path": "docs/assets/manrope-CRLrrZU2.woff2",
+      "sha256": "30b83738add8c9edd9e3450b98036a9a8fb5668d0cbd4eb0ce5fe6761197f21f"
     },
     {
-      "path": "docs/assets/f03f180c94b2c7ee.jpg",
-      "sha256": "f03f180c94b2c7ee5c0e1a02d6d91bf022bb0b4143fae1648660f6e7e0cae573"
+      "path": "docs/assets/msk-DwpIyuNI.webp",
+      "sha256": "4f109a2aa76d26f2174dd1443d0c8844fdb6fdfdb428a9668afb46d23205595b"
     },
     {
-      "path": "docs/assets/index-8M1BRAol.js",
-      "sha256": "93b5d92bb5884d137851dc2cacb64b1bc7440ca0bd55cf154b258e46569635d3"
+      "path": "docs/assets/msk-cup-CCPK4hVZ.webp",
+      "sha256": "3d47058bec2afe15430ad98e86e774bb0baf820f27d4cf6a5a8fbd82767fc2b2"
     },
     {
-      "path": "docs/assets/index-CbmCkhvj.css",
-      "sha256": "c9c5c2177126f06be2b7a12eecfa6d5715c17b8b22f8681a11034b1ab707a4c1"
+      "path": "docs/assets/mtl-CfUQWVBu.webp",
+      "sha256": "6619462f325007e7bbcf8fe78dd8099a5ceeb36dfd287a36554a8ca84e783f3f"
     },
     {
-      "path": "docs/assets/manrope-Manrope_wght_-DIRNzeTG.ttf",
-      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+      "path": "docs/assets/mtl-cup-CfRb7rAn.webp",
+      "sha256": "36ed5618c127d94008b6b66e37c678a0cc7fab39b532278f64ad520a0d6d1d01"
     },
     {
-      "path": "docs/assets/prata-Prata-Regular-CdXOsZfM.ttf",
-      "sha256": "3b2b880737be3bda5f03554297b758516876157c88f9e3b3bae8fa1fc96a2c2c"
+      "path": "docs/assets/prata-CQpdjqOr.woff2",
+      "sha256": "cbc3e0ad8bfedd5070066354b7f0df314aec25461eb56506bf6d1525240e0c78"
     },
     {
-      "path": "docs/assets/rolldown-runtime-jpDsebLB.js",
-      "sha256": "1b13387cb23dc39bf70e31677c21f6db5cad3377b96f286b6ee444496e5bfea7"
+      "path": "docs/assets/spb-CUg6Hh-E.webp",
+      "sha256": "808c480c869e27fbeb040b5b1516cca76a035ef68ccd31e734066c6986681a86"
     },
     {
-      "path": "docs/assets/sketches-004-h_VRTKoN.webp",
-      "sha256": "c5686240f74c1ff0ad1d5a9887b970efa1c31dce60b3f45fc8b7c1c6ed2abeb4"
-    },
-    {
-      "path": "docs/assets/sketches-9KJz90YZ.webp",
-      "sha256": "e8aee1c6a13ecfef092d250677cf5a044aa50d1211ea93c78e7541401d7a8876"
-    },
-    {
-      "path": "docs/assets/vendor-ckgXetA6.js",
-      "sha256": "9a6d61bd2e61adc0787d16e910a326c45533caf7dae51321f07ec356625c252b"
+      "path": "docs/assets/spb-cup-DjHqImIh.webp",
+      "sha256": "f207ae6e0c862f11fd716575b25fe4cacc13fd4820fef19305575174f2bdacc5"
     },
     {
       "path": "docs/city-supplements.json",
@@ -274,7 +266,7 @@
     },
     {
       "path": "docs/data-audit.md",
-      "sha256": "2657cb20b2ccf917d194b975423653c8add0d9b2c6177185b68c135c7f3976d5"
+      "sha256": "b5299d33c7f5f186a0a4f149416ff96b843c3fcc1f8c4350364b8361bfed3240"
     },
     {
       "path": "docs/excluded-sources.json",
@@ -298,7 +290,7 @@
     },
     {
       "path": "docs/index.html",
-      "sha256": "c317b73c85eae0afc85e193c3a49caef7c797bb56fb1f5c0a186daca3d275d46"
+      "sha256": "8835f556e795d2296693a1b3d685c12cf008d1054558bca00d3c29438ac88523"
     },
     {
       "path": "docs/kgd-sector-wages.json",
@@ -306,11 +298,11 @@
     },
     {
       "path": "docs/media-credits.html",
-      "sha256": "1a7e716e9644a748138a83f873f84c7d7f247d6434c286e451b0d6cd6567071b"
+      "sha256": "7824d71323b3a5d071caff05d9ce78e7e4e6db38681ae6069e470c1e6644528c"
     },
     {
       "path": "docs/methodology.html",
-      "sha256": "dabd7243deecc02a0c9b8f51f3916efd5481046a8757d6acbca0fa27fd9507c1"
+      "sha256": "88a40be45128c2512e9c2082590563375b280233a6d5f8a169d858514cea7067"
     },
     {
       "path": "docs/msk-sector-wages.json",
@@ -322,11 +314,11 @@
     },
     {
       "path": "docs/mtl-pay.json",
-      "sha256": "580bc9037fe321cbd2acd8a03bec324e8e5c3e7cfbff19624478ed1fc133e953"
+      "sha256": "2d6c501884a8832fc65492296f9467772a57fd904e845e768ae41f3e45013b49"
     },
     {
       "path": "docs/overview.html",
-      "sha256": "5ff437437b0abc381b94c7f7b86ca72483e135a75c0136086efe37e7542204ab"
+      "sha256": "9e20773848610dcc646c80d3162836b555b10eeb335961693c8ba424caf697ac"
     },
     {
       "path": "docs/ppp.json",
@@ -342,20 +334,17 @@
     },
     {
       "path": "docs/verified-data.csv",
-      "sha256": "07f7466241ddaf4652b813d2dcbb3670f51f2e436faeee76e706ede682f2cadf"
+      "sha256": "31535829b06a68a320a4bf36165be98bffe74158fc4dfc00a95170b5e9f8fb57"
     }
   ],
   "verificationDates": {
-    "housing": "2026-12-24",
+    "housing": "2026-12-25",
     "averageReferences": "2026-10-05",
     "hhAndDemography": "2026-10-06",
     "salaryDistribution": "2026-10-07",
     "sectorWages": "2026-10-26",
-    "portraitMedia": "2026-10-27",
     "additionalContext": "2026-10-29",
     "additionalTraffic": "2026-10-30",
-    "portraitChapterMedia": "2026-10-30",
-    "portraitHousingMedia": "2026-11-01",
     "hhAreas": "2026-12-24",
     "citySupplements": "2026-12-24",
     "mskSectors": "2026-12-24",

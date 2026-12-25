@@ -1,17 +1,7 @@
-"use client";
-
-import {useEffect, useState} from 'react';
-import {flushSync} from 'react-dom';
-import {Tabs,TabsContent} from '@/components/ui/tabs';
-import {TooltipProvider} from '@/components/ui/tooltip';
+import {useEffect, useState} from 'preact/hooks';
 import {cities,cityKeys,forCities,isCity,type CityKey} from '@/lib/pulse-data';
 import {amountKeys,calculateBudget,emptyDraft,maxAmount,validAmount,type BudgetDraft} from '@/lib/budget';
-import {MontrealWork} from '@/components/montreal-work';
-import {WorkSection} from '@/components/pulse-extended';
-import {HousingSection} from '@/components/pulse-sections';
-import {Budget} from '@/components/budget';
-import {CityPublicationShell,CityPortraitOverview,type View} from '@/components/city-publication';
-
+import {About, Cover, Living, Money, Navigation, Work,initialFilter,tabs,type View} from '@/components/reader';
 export default function Home() {
   const [city,setCity] = useState<CityKey>(()=>{
     const key = new URLSearchParams(location.search).get('city');
@@ -24,13 +14,14 @@ export default function Home() {
     else url.searchParams.set('city',city);
     if (url.href !== location.href) history.replaceState(history.state,'',url);
   },[city]);
-  const [view,setView] = useState<View>('overview');
+  const [view,setView] = useState<View>('work');
+  const [filters,setFilters]=useState(()=>forCities(initialFilter));
   const [drafts,setDrafts] = useState(()=>forCities(emptyDraft));
   const update = (patch: Partial<BudgetDraft>) => setDrafts(prev=>({...prev,[city]:{...prev[city],...patch}}));
   const go = (next: View, focus = true) => {
     setView(next);
     window.scrollTo({top:0, behavior:'instant'});
-    if (focus) requestAnimationFrame(()=>document.querySelector<HTMLElement>('#publication-content [data-state=active][role=tabpanel] h1')?.focus({preventScroll:true}));
+    if (focus) requestAnimationFrame(()=>document.querySelector<HTMLElement>('[role=tabpanel]:not([hidden])')?.focus({preventScroll:true}));
   };
   const scenario = {city, draft:drafts[city], update};
   const useSalary = (value: number, label: string) => {
@@ -60,7 +51,7 @@ export default function Home() {
         if(cities[key].country !== 'RU' && values.basis === 'gross') throw new Error('Для Монреаля укажите доход на руки в рублях по ППС');
         const draft:BudgetDraft={...emptyDraft(),custom:Object.fromEntries(amountKeys.map(k=>[k,values[k] as number])),basis:values.basis};
         const {net,costs,left}=calculateBudget(draft);
-        flushSync(()=>{setCity(key);setDrafts(prev=>({...prev,[key]:draft}));setView('budget');});
+        setCity(key);setDrafts(prev=>({...prev,[key]:draft}));setView('budget');
         return {city:key,net_income:net,expenses:costs,remainder:left,status:'user_scenario',quality:'D'};
       },
     };
@@ -68,16 +59,20 @@ export default function Home() {
     return()=>life.abort();
   },[]);
 
-  const heading = (name:string) => <div className="page-heading">
-    <p className="eyebrow">{cities[city].name} · {cities[city].edition}</p>
-    <h1 tabIndex={-1}>{name}</h1>
+  return <div className="reader" data-city={city}>
+    <Navigation city={city} view={view} onTab={v=>go(v,false)} choose={key=>{setCity(key);window.scrollTo(0,0)}}/>
+    <main>
+      <Cover city={city} view={view}/>
+      <div className="pages" key={city}>
+        {(Object.keys(tabs) as View[]).map(key=>
+          <div key={key} role="tabpanel" id={'panel-'+key} aria-labelledby={'tab-'+key} hidden={key!==view} tabIndex={0}>
+            {key===view && (view==='work'
+              ? <Work city={city} filter={filters[city]} change={f=>setFilters(all=>({...all,[city]:f}))} transfer={useSalary} go={go}/>
+              : view==='budget'? <Money scenario={scenario}/>
+              : view==='living'? <Living scenario={scenario} go={go}/>
+              : <About city={city}/>)}
+          </div>)}
+      </div>
+    </main>
   </div>;
-  return <TooltipProvider><Tabs value={view} onValueChange={v=>go(v as View,false)} className="app-shell">
-    <CityPublicationShell city={city} view={view} onCityChange={key=>{setCity(key);window.scrollTo(0,0);}} onNavigate={go}>
-      <TabsContent value="overview"><CityPortraitOverview scenario={scenario} onNavigate={go}/></TabsContent>
-      <TabsContent value="work">{heading('Работа и зарплаты')}{city === 'mtl' ? <MontrealWork/> : <WorkSection city={city} onUseSalary={useSalary}/>}</TabsContent>
-      <TabsContent value="housing">{heading('Стоимость жилья')}<HousingSection scenario={scenario} onBudget={()=>go('budget')}/></TabsContent>
-      <TabsContent value="budget">{heading('Мой бюджет')}<Budget scenario={scenario}/></TabsContent>
-    </CityPublicationShell>
-  </Tabs></TooltipProvider>;
 }

@@ -16,21 +16,20 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "types": [
-      "vite/client",
-      "node"
+      "vite/client"
     ],
     "paths": {
       "@/*": [
         "./*"
       ]
-    }
+    },
+    "jsxImportSource": "preact"
   },
   "include": [
     "app/**/*.tsx",
     "components/**/*.tsx",
     "lib/**/*.ts",
-    "local-entry.tsx",
-    "vite.config.ts"
+    "local-entry.tsx"
   ],
   "exclude": [
     "node_modules",

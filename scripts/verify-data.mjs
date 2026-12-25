@@ -1,3 +1,4 @@
+import './build-reader.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -66,9 +67,14 @@ assert.equal(dataset.checkedAt,dataset.observations.map(row=>row.dateChecked).so
 assert.equal(evidence.facts.length,accepted.size);
 assert.equal(evidence.summary.numeric_observation_records,seen.size);
 assert.equal(seen.size,accepted.size,'Accepted observations and app data differ');
-const loader = fs.readFileSync(path.join(root,'lib/real-data.ts'),'utf8');
-assert(loader.includes('verified-observations.json'),'App must use the verified dataset');
-assert(!/wagePoints|wageIndustries|115412|5652900|1154900|29346\.72|25976\.62/.test(loader),'Excluded statistics returned');
+const reader = read('.build/reader.json');
+assert.equal(reader.housing.length,dataset.observations.length);
+for (const offer of reader.housing) {
+  const original = dataset.observations.find(r=>r.cityKey===offer.cityKey && r.id===offer.id);
+  assert(original,'Unverified listing in the reader');
+  for (const [key,value] of Object.entries(offer)) assert.deepEqual(value,original[key]);
+}
+assert(!/wagePoints|wageIndustries|115412|5652900|1154900|29346\.72|25976\.62/.test(JSON.stringify(reader)),'Excluded statistics returned');
 
 const averageDataset = read('data/verified-averages.json');
 const averageEvidence = read('data/evidence/official-average-audit.json');
@@ -173,9 +179,16 @@ for(const row of averageDataset.observations) {
 }
 assert.equal(officialSeen.size,officialFacts.size,'Accepted official facts and app observations differ');
 assert.equal(officialSeen.size,3,'Frozen official set contains exactly three accepted facts');
-const averageLoader = fs.readFileSync(path.join(root,'lib/average-data.ts'),'utf8');
-assert(averageLoader.includes('verified-averages.json'),'Official cards must use the accepted average dataset');
-
+for (const wage of reader.wages) {
+  const group=wage.sectors.length
+    ? read('data/'+(wage.cityKey==='spb'?'':wage.cityKey+'-')+'sector-wages.json') : null;
+  const original=group?.overall??averageDataset.observations.find(r=>r.cityKey===wage.cityKey && r.id==='salary');
+  assert.equal(wage.value,original.value);
+  assert.equal(wage.basis,(group??original).basis);
+  assert.equal(wage.period,(group??original).period);
+  assert.deepEqual(wage.sectors,group?.sectors.map(({section,value,shortName})=>({section,value,shortName}))??[]);
+}
+assert.equal(reader.wages.find(w=>w.cityKey==='krd').basis,'unspecified');
 verifyProfile();
 const sectorWages = verifySectorWages();
 console.log(`Verified sector wages: ${sectorWages.sectors} original OKVED2 rows, Saint Petersburg, ${sectorWages.periodKey}.`);

@@ -2,43 +2,37 @@
   "spb": {
     "name": "Санкт-Петербург",
     "locative": "Петербурге",
-    "edition": "Ж / СПБ / 004",
+    "edition": "Ж / СПБ / 005",
     "titleLines": [
       "Санкт-",
       "Петербург"
     ],
-    "artRow": 0,
     "alt": "Акварельная панорама Петербурга с Невы",
     "currency": "RUB",
     "country": "RU",
     "hhAreaId": "2",
-    "region": "Санкт-Петербург",
-    "artSet": "classic"
+    "region": "Санкт-Петербург"
   },
   "krd": {
     "name": "Краснодар",
     "locative": "Краснодаре",
-    "edition": "Ж / КРД / 004",
+    "edition": "Ж / КРД / 005",
     "titleLines": [
       "Краснодар"
     ],
-    "artRow": 1,
     "alt": "Краснодарский парк и стадион в зелени",
     "currency": "RUB",
     "country": "RU",
     "hhAreaId": "53",
-    "region": "Краснодарский край",
-    "artSet": "classic"
+    "region": "Краснодарский край"
   },
   "msk": {
     "name": "Москва",
     "locative": "Москве",
-    "edition": "Ж / МСК / 004",
+    "edition": "Ж / МСК / 005",
     "titleLines": [
       "Москва"
     ],
-    "artRow": 0,
-    "artSet": "rivers",
     "alt": "Московский Кремль со стороны Москвы-реки",
     "currency": "RUB",
     "country": "RU",
@@ -48,12 +42,10 @@
   "kgd": {
     "name": "Калининград",
     "locative": "Калининграде",
-    "edition": "Ж / КЛД / 004",
+    "edition": "Ж / КЛД / 005",
     "titleLines": [
       "Калининград"
     ],
-    "artRow": 1,
-    "artSet": "rivers",
     "alt": "Маяк Рыбной деревни и набережная Преголи в Калининграде",
     "currency": "RUB",
     "country": "RU",
@@ -63,15 +55,13 @@
   "mtl": {
     "name": "Монреаль",
     "locative": "Монреале",
-    "edition": "Ж / MTL / 004",
+    "edition": "Ж / MTL / 005",
     "titleLines": [
       "Монреаль"
     ],
-    "artRow": 2,
     "alt": "Осенний Монреаль у реки Святого Лаврентия",
     "currency": "CAD",
     "country": "CA",
-    "region": "Квебек",
-    "artSet": "classic"
+    "region": "Квебек"
   }
 }

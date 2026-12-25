@@ -32,7 +32,7 @@ export function overview({read,esc,num,link,housing,averages,sectors}) {
   }).join('');
   return `<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Житие · Зарплаты и аренда</title><style>
-    body{margin:0;background:#fcf7ef;color:#30262c;font:16px/1.55 system-ui,sans-serif}
+    body{margin:0;background:#fcf7ef;color:#4a4b52;font:16px/1.55 system-ui,sans-serif}
     main{max-width:1120px;margin:auto;padding:4vw}nav,footer{display:flex;gap:12px 24px;flex-wrap:wrap}
     a{color:#77465b;text-underline-offset:4px}h1,h2,strong{font:normal 32px/1.3 Georgia,serif}
     h1{font-size:clamp(34px,5vw,65px);margin-bottom:0}h2{font-size:26px}h3{margin:14px 0 8px;font-size:16px}

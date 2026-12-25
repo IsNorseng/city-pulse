@@ -72,3 +72,22 @@ export function comparableRent(a?: Offer, b?: Offer) {
     b.geoLevel === 'city' && a.priceBasis === 'offer' && b.priceBasis === 'offer' &&
     a.source === b.source && a.url === b.url && a.value > 0 && b.value > 0;
 }
+
+// The final balance stays unknown until all fields have a value. The preview
+// subtracts only the amounts entered so far, and the UI lists missing items.
+export function partialBalance(result: ReturnType<typeof calculateBudget>) {
+  if (result.left !== null) return result.left;
+  if (result.net === null || !validAmount(result.rent)) return null;
+  let total = 0;
+  for (const field of result.fields) {
+    if (field.value == null) continue;
+    if (!validAmount(field.value)) return null;
+    total += field.value;
+  }
+  return roundMoney(result.net - roundMoney(total));
+}
+
+export function relocationIncome(net: number | null, rent: number | null | undefined, target: number) {
+  if (!validAmount(net, true) || !validAmount(rent) || !validAmount(target)) return null;
+  return roundMoney(net - rent + target);
+}

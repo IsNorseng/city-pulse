@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "assembledAt": "2026-10-29",
+  "assembledAt": "2026-12-25",
   "scope": "Supplementary changes from saved verified observations; no fresh source retrieval and no composite standard-of-living score.",
   "existingVerificationDates": {
-    "housing": "2026-10-04",
+    "housing": "2026-12-25",
     "averageReferences": "2026-10-05",
     "hhAndDemography": "2026-10-06"
   },
@@ -57,8 +57,8 @@
       "cityKey": "spb/krd",
       "id": "rent1",
       "file": "data/verified-observations.json",
-      "evidenceId": "cian_rent_sep_2026",
-      "comparison": "September2026 snapshot to source previous-year comparison",
+      "evidenceId": "cian_rent_dec_2026",
+      "comparison": "December 2026 snapshot to source previous-year comparison",
       "changeOrigin": "published source year-on-year percent, mean asking rent excluding elite segment"
     }
   ],
